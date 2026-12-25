@@ -3060,7 +3060,7 @@ function openRoom(solo){
   const o=load("lr-set")||{};
   S={v:"lobby",g:rid(),e:Date.now(),code:"",p:[],u:o.u==="Punkt"?"Punkt":"Schluck",len:o.len>=3&&o.len<=100?Math.round(o.len):20,...einst(o),call:o.call!==false,off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:o.ver===VER&&["main","reihum","toni"].includes(o.gl)?o.gl:"main",main:Me.id,ver:VER,out:[],ai:null};
   S.p.push({id:Me.id,n:uniq(Me.nm),s:0});
-  if(solo){S.call=false;mix([0,1,2,3]).slice(0,3).forEach(addBot);voice=auto();claim();if(S.ki)freeCards();begin();return}
+  if(solo){S.call=false;mix([0,1,2,3]).slice(0,3).forEach(b=>addBot(b));voice=auto();claim();if(S.ki)freeCards();begin();return}
   for(let i=0;i<6;i++)S.code+=ABC[crypto.getRandomValues(new Uint8Array(1))[0]&31];
   code=S.code;voice=auto();setUrl("#"+code);claim();wire();push();if(S.ki)setTimeout(()=>S&&freeCards(),1200)}
 function addBot(b,n){if(S.p.length<12&&(n||!S.p.some(p=>p.b===b)))S.p.push({id:"bot"+(n?rid():b),n:uniq(n||BOTS[b].n),s:0,b})}
