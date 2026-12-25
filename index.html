@@ -61,7 +61,10 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 #invite{background:var(--cream);color:var(--ink);border-radius:26px;padding:20px;text-align:center;box-shadow:0 8px 0 var(--deep);margin:16px 0}#bigc{font:400 clamp(34px,10vw,48px)/1 Chango,sans-serif;color:var(--red);letter-spacing:.06em}#qr{max-width:190px;margin:12px auto}#qr svg{width:100%;height:auto;display:block}#invite .row{justify-content:center;margin-top:14px}#copy{overflow-wrap:anywhere}
 #plist{display:flex;flex-wrap:wrap;gap:8px}#plist li{display:flex;align-items:center;gap:8px;background:var(--deep);border-radius:24px;padding:5px 14px 5px 5px;font-weight:700}#plist .off{opacity:.5}#plist .x{min-height:36px;min-width:36px;padding:0;margin-right:-10px;background:none;color:var(--cream);font-size:22px}
 #bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}#bots button{display:flex;align-items:center;gap:8px;text-align:left;padding:6px 10px;background:var(--deep);color:var(--cream);line-height:1.15}#bots button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-#spbox{background:var(--deep);border-radius:14px;padding:4px 16px;margin-top:24px}#spbox .pick button{background:var(--dark);min-height:44px;font-size:15px}#spbox .pick button[aria-pressed=true]{background:var(--cream)}
+.kasten{background:var(--deep);border-radius:14px;padding:4px 16px 8px;margin-top:14px}#spbox{margin-top:24px}.zwei{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}select{font:inherit;font-weight:700;min-height:46px;border-radius:14px;border:0;padding:6px 12px;background:#fff;color:var(--ink);max-width:100%}#eif select{width:100%}#lenx{width:9.5em;flex:0 1 auto}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) 84px 112px;gap:6px;align-items:center;margin-top:8px}.sp button{min-height:44px;font-size:15px;line-height:1.15;background:var(--dark);color:var(--cream);padding:6px 10px}.sp .nam{text-align:left}.sp .nam[aria-pressed=true]{background:var(--cream);color:var(--ink)}.sp .nam[aria-pressed=false]{opacity:.6;text-decoration:line-through}.sp .qu{font-size:14px;padding:6px}.sp .qu.ihr{background:var(--beer);color:var(--ink)}.stu{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;text-align:center}.stu button{padding:0;font-size:20px}
+#eil li{display:flex;gap:6px;align-items:center;border-top:1px solid var(--red);padding:4px 0;margin-top:4px;font-size:15px}#eil b{white-space:nowrap}#eil span{flex:1;overflow-wrap:anywhere}#eil button{min-height:36px;width:36px;padding:0;background:none;color:var(--cream);font-size:20px}
+#wahll{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}#wahll select{flex:1}
 #aibox{background:var(--deep);border-radius:14px;padding:4px 16px;margin-top:10px}summary{cursor:pointer;font-weight:700;padding:10px 0}#aif{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#go{width:100%;margin-top:26px}
 </style>
 <section id="lobby" hidden>
@@ -70,14 +73,16 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 <p id="file" class="small">Du hast das Spiel als Datei geöffnet. Damit andere beitreten können, muss es erst unter einem Link online stehen. Mit Bots kannst du schon spielen.</p>
 <p class="lab">Dabei</p><ul id="plist"></ul><p id="cnt"></p><p id="srv" class="small"></p><p id="ainote" class="small">Toni läuft in dieser Runde mit Google Gemini. Eure Namen und Antworten werden dafür an Google geschickt.</p></div>
 <div id="hostbox">
-<p class="lab" style="margin-top:8px">Bots dazuholen</p><div id="bots"></div>
+<p class="lab" style="margin-top:8px">Bots dazuholen</p><div id="bots"></div><form id="botf" class="zwei"><input id="botn" maxlength="14" autocomplete="off" placeholder="Eigener Bot, Name" aria-label="Name für einen eigenen Bot"><button>Dazu</button></form>
 <p class="lab">Wer leitet das Spiel?</p><div class="row pick" id="gl"><button data-v="ki">Toni mit KI</button><button data-v="toni">Toni ohne KI</button><button data-v="ich">Ich selbst</button></div>
 <div id="thbox"><p class="small">Toni deckt auf, liest vor, stoppt die Zeit und kommentiert. Die KI erfindet laufend neue Karten dazu, kostenlos und ohne Konto. Eure Namen schickt er dabei nicht mit.</p><input id="theme" maxlength="80" autocomplete="off" placeholder="Thema für die KI, z. B. Skiurlaub oder WG" aria-label="Thema für die KI-Karten"></div>
 <details id="aibox"><summary>Noch schlauer mit Google Gemini</summary><p class="small">Mit einem eigenen Schlüssel von Google Gemini erfindet Toni auch Fragen und kommentiert jede Runde persönlich. Den Schlüssel bekommst du bei <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Er bleibt auf diesem Gerät und ist nach dem Neuladen weg.</p><form id="aif"><input id="key" type="password" autocomplete="off" placeholder="Gemini-Schlüssel" aria-label="Gemini-Schlüssel"><button>Verbinden</button></form><p class="small" id="ais" role="status"></p></details>
 <p class="lab">Gezählt wird in</p><div class="row pick" id="unit"><button data-v="Schluck">Schlucken</button><button data-v="Punkt">Punkten, ohne Alkohol</button></div>
 <p class="lab">Seht oder hört ihr euch?</p><div class="row pick" id="call"><button data-v="true">Ja, im Call oder Raum</button><button data-v="false">Nein, nur im Spiel</button></div><p class="small">Bei Ja kommen Regeln und Suchaufgaben dazu.</p>
-<details id="spbox"><summary>Spiele auswählen: <span id="spn"></span></summary><div class="row pick" id="spiele"></div><p class="small">Antippen schaltet ein Spiel aus oder an. „Neue Regel“ und „Hol’s vor die Kamera“ kommen nur, wenn ihr euch seht oder hört.</p></details>
-<p class="lab">Wie lange?</p><div class="row pick" id="len"><button data-v="10">10 Deckel</button><button data-v="20">20 Deckel</button><button data-v="35">35 Deckel</button></div>
+<details id="spbox" class="kasten"><summary>Spiele einstellen: <span id="spn"></span></summary><p class="small">Name antippen: Spiel an oder aus. „Ihr fragt“ heißt, reihum denkt sich jemand die Aufgabe aus. Mit − und + legst du fest, was eine Niederlage kostet.</p><div id="spiele"></div><p class="small">„Neue Regel“ und „Hol’s vor die Kamera“ kommen nur, wenn ihr euch seht oder hört.</p></details>
+<details id="eibox" class="kasten"><summary>Eigene Karten: <span id="ein"></span></summary><p class="small">Schreib vorher Fragen, Regeln oder Malbegriffe. Sie kommen zuerst dran und bleiben auf diesem Gerät gespeichert.</p><form id="eif"><select id="eik" aria-label="Für welches Spiel"></select><div class="zwei"><input id="eit" maxlength="120" autocomplete="off" aria-label="Eigene Karte"><button>Dazu</button></div></form><ul id="eil"></ul></details>
+<p class="lab">Wie lange?</p><div class="row pick" id="len"><button data-v="10">10 Deckel</button><button data-v="20">20 Deckel</button><button data-v="35">35 Deckel</button><input id="lenx" type="number" min="3" max="100" inputmode="numeric" placeholder="Eigene Zahl" aria-label="Eigene Anzahl Deckel"></div>
+<p class="lab">Bedenkzeit</p><div class="row pick" id="zeit"><button data-v="kurz">Kurz</button><button data-v="normal">Normal</button><button data-v="lang">Lang</button><button data-v="ohne">Ohne Uhr</button></div>
 <button class="main" id="go">Spiel starten</button></div>
 <p><button class="quiet leave">Raum verlassen</button></p>
 </section>
@@ -88,7 +93,7 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 #card{position:relative;background:var(--cream);color:var(--ink);border-radius:32px;padding:26px 24px 24px;min-height:300px;display:flex;flex-direction:column;box-shadow:0 10px 0 var(--deep);outline:3px solid var(--red);outline-offset:-13px}#card.in{animation:flip .4s ease-out}@keyframes flip{from{transform:rotateY(85deg) rotate(-5deg)}to{transform:none}}
 #kc{align-self:flex-start;margin:10px 0 0;background:var(--blue);color:#fff;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}#kind{color:var(--red);font-size:clamp(24px,6.4vw,34px)}#txt{font-size:clamp(20px,5.2vw,26px);line-height:1.28;font-weight:500;margin:14px 0;overflow-wrap:anywhere}#quote{font-size:clamp(20px,5.2vw,26px);font-weight:700;margin:0 0 14px;color:var(--blue);overflow-wrap:anywhere}#how{margin:auto 0 0;font-size:15px}
 #in{margin:4px 0 14px}#in:empty{display:none}#in p{margin:0 0 8px;font-weight:700;grid-column:1/-1}#in.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}#in.picks button{background:var(--blue);color:#fff;min-height:54px;overflow-wrap:anywhere}#in.picks button[aria-pressed=true]{background:var(--beer);color:var(--ink)}
-#in form{display:grid;gap:12px}#in input{border:3px solid var(--ink)}#in .quiet{background:#f3dfb0;color:var(--ink)}.pad{width:100%;height:170px;border-radius:22px;font:400 28px Chango,sans-serif;background:var(--ink);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}.pad.w{background:var(--red)}.pad.go{background:var(--blue)}
+#in.bombein{text-align:center}#ansage{font-size:20px}#in.bombein #ansage:empty{display:none}#weg{width:100%;min-height:74px;font-size:22px}#in form{display:grid;gap:12px}#in input{border:3px solid var(--ink)}#in .quiet{background:#f3dfb0;color:var(--ink)}.pad{width:100%;height:170px;border-radius:22px;font:400 28px Chango,sans-serif;background:var(--ink);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}.pad.w{background:var(--red)}.pad.go{background:var(--blue)}
 #bild{margin:0 0 14px}#bild canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:16px;border:3px solid var(--ink);background:#fff}#bild.malen .farben+*{margin-top:8px}.wort{margin:0 0 10px;font-size:18px}.wort b{font:400 24px Chango,sans-serif;color:var(--blue)}.farben{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.farben button{width:44px;padding:0;border:3px solid var(--cream);border-radius:50%}.farben button[aria-pressed=true]{outline:4px solid var(--blue)}.farben .txt{width:auto;border-radius:14px;padding:0 14px;background:#f3dfb0;border:0}#cv{touch-action:none;-webkit-user-select:none;user-select:none}
 .klein{font-size:14px;margin:6px 0 0}#in .klein{font-weight:500;margin:0;min-height:1.4em}#feed{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px}#feed span:not(.face){display:inline-flex;align-items:center;gap:6px;background:#f3dfb0;border-radius:16px;padding:3px 12px 3px 3px;font-size:14px;font-weight:500;overflow-wrap:anywhere}#feed .face{width:24px;height:24px;font-size:12px}
 #bild.bombe{text-align:center}.bb svg{width:min(46vw,170px);height:auto;animation:wackel .5s ease-in-out infinite alternate}@keyframes wackel{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.05)}}.funke{transform-origin:138px 26px;animation:funk .18s linear infinite alternate}@keyframes funk{to{transform:scale(1.35) rotate(25deg)}}#halter{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0 0;font-size:20px}#bombe #feed,#bild.bombe #feed{justify-content:center}
@@ -109,6 +114,7 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 <p id="say"></p></div>
 <div><p id="wait"></p><div id="who"></div><p id="tip" class="small"></p>
 <div id="ctl" class="row"><button class="main" id="next"></button><button class="quiet" id="pause"></button><button class="quiet" id="undo">Rückgängig</button><button class="quiet" id="stop">Beenden</button></div>
+<label id="wahll">Nächstes Spiel <select id="wahl"></select></label>
 <div id="rules"><b>Gilt gerade</b><ul id="rl"></ul></div></div>
 </section>
 <style>#end{max-width:640px;margin:auto}#emod{font-size:18px}#rank{margin:24px 0}#rank li{display:flex;gap:12px;align-items:center;margin-bottom:14px}#rank .w{flex:1}#rank .w>div:first-child{display:flex;justify-content:space-between;font-weight:700}.bar{height:16px;border-radius:8px;background:var(--deep);overflow:hidden}.bar i{display:block;height:100%;background:var(--beer)}</style>
@@ -2441,12 +2447,15 @@ regel:{t:"Neue Regel",n:1,s:0,h:"Gilt für die nächsten 5 Deckel. Jeder Versto�
 };
 // Bots: ja = wie oft „Schon gemacht“, klug = Schätzkunst, ms = Reaktionszeit
 const BOTS=[
-{n:"Günni",ja:.85,klug:.5,ms:520,c:"#e9a13b",hat:0,l:["Prost, ihr Pappnasen!","Früher war mehr Schaum.","Das zählt nicht, ich war abgelenkt.","Einer geht noch."]},
-{n:"Bertha",ja:.3,klug:.15,ms:430,c:"#6fb7a8",hat:1,l:["Ich habe es ja gesagt.","Statistisch war das zu erwarten.","Also ich bin noch topfit.","Schreibt das jemand mit?"]},
-{n:"DJ Toast",ja:.7,klug:.7,ms:290,c:"#c77fd1",hat:2,l:["Drop the Bierdeckel!","Lauter!","Das war ein Remix von Pech.","Hände hoch, wer kassiert!"]},
-{n:"Rudi 3000",ja:.1,klug:.08,ms:245,c:"#8fa3b8",hat:3,l:["Fehler 404: Mitleid nicht gefunden.","Ich simuliere Durst.","Berechne Schadenfreude … fertig.","Piep. Menschen sind seltsam."]},
-{n:"Lady Likör",ja:.6,klug:.35,ms:380,c:"#e5677f",hat:4,l:["Darling, das war stillos.","Ich kassiere nur mit Strohhalm.","Wie amüsant.","Man reiche mir ein Kissen."]},
-{n:"Der Praktikant",ja:.5,klug:.9,ms:610,c:"#7fb04f",hat:5,l:["Bin ich gemeint?","Das stand so nicht im Vertrag.","Ich mach das zum ersten Mal.","Chef, ich hab was verschüttet."]}
+{n:"Gundi",ja:.6,klug:.3,ms:400,c:"#e5677f",hat:4,l:["Na servus!","Das hab ich kommen sehen.","Ich sag nix. Ich sag wirklich nix.","Wer hat hier noch Brezn?"]},
+{n:"Zirto",ja:.35,klug:.1,ms:255,c:"#8fa3b8",hat:3,l:["Zirto hat gesprochen.","Berechne Schadenfreude … fertig.","Piep. Menschen sind seltsam.","Das war zu neunzig Prozent vorhersehbar."]},
+{n:"Rainer",ja:.5,klug:.5,ms:470,c:"#6fb7a8",hat:5,l:["Reiner Zufall, sag ich nur.","Ich war das nicht.","Früher war mehr Schaum.","Das stand so nicht im Vertrag."]},
+{n:"Bertl",ja:.85,klug:.7,ms:540,c:"#e9a13b",hat:0,l:["Prost, ihr Pappnasen!","Passt schon.","Einer geht noch.","Das zählt nicht, ich war abgelenkt."]},
+// Aussehen für selbst benannte Bots
+{n:"Bot",ja:.7,klug:.6,ms:300,c:"#c77fd1",hat:2,l:["Lauter!","Das war ein Remix von Pech.","Hände hoch, wer kassiert!","Nochmal!"]},
+{n:"Bot",ja:.3,klug:.2,ms:430,c:"#b8d060",hat:1,l:["Ich habe es ja gesagt.","Also ich bin noch topfit.","Schreibt das jemand mit?","Wie amüsant."]},
+{n:"Bot",ja:.5,klug:.8,ms:600,c:"#f08a5d",hat:5,l:["Bin ich gemeint?","Ich mach das zum ersten Mal.","Chef, ich hab was verschüttet.","Moment, was?"]},
+{n:"Bot",ja:.6,klug:.4,ms:380,c:"#7ec4cf",hat:0,l:["Prost!","Das war knapp.","Ich fordere eine Wiederholung.","Weiter, weiter!"]}
 ];
 // Toni, der eingebaute Spielleiter
 const TONI={
@@ -2523,15 +2532,16 @@ C.bild=Object.keys(BILDER);
 const PF=[["Lahme Liesel","#f2a71b"],["Promille Paul","#1d3fbf"],["Hopfen Hans","#4f9a3a"],["Schnaps Susi","#c92a1e"],["Bier Baron","#7a4a1d"],["Wilde Hilde","#c24fa0"],["Durst Dieter","#0f8a8a"],["Kater Karlo","#5b5b6b"]];
 const RENNEN=12600,FARBE=["#2b0d0a","#c92a1e","#1d3fbf","#3f8f2f","#f08a1a","#8a5a2b"];
 Object.assign(K,{
-bombe:{t:"Bombe",n:3,s:0,h:"Wer die Bombe hat, tippt schnell ein passendes Wort. Dann springt sie weiter. Bei wem sie hochgeht, der kassiert {n}."},
+bombe:{t:"Bombe",n:3,s:0,h:"Wer die Bombe hat, sagt laut ein passendes Wort. Der Spielleiter gibt sie weiter. Bei wem sie hochgeht, der kassiert {n}."},
 malen:{t:"Kritzelei",n:2,s:75,h:"Wer es nicht errät, kassiert {n}. Erkennt es keiner, kassiert der Künstler."},
 stopp:{t:"Zeit stoppen",n:2,s:35,h:"Nach zwei Sekunden verschwindet die Uhr. Wer am weitesten danebenliegt, kassiert {n}."},
 pferd:{t:"Pferderennen",n:0,s:30,h:"Gewinnt dein Pferd, verteilst du deinen Einsatz. Verliert es, kassierst du ihn selbst."}});
 Object.assign(TONI,{
-bombe:["Nicht fallen lassen.","Schnell denken, schneller tippen.","Tick, tack, tick, tack."],
+bombe:["Nicht fallen lassen.","Schnell denken, schneller reden.","Tick, tack, tick, tack."],
 malen:["{a}, zeig uns deine Kunst. Oder was du dafür hältst.","Picasso hat auch klein angefangen, {a}."],
 stopp:["Wer hat die Uhr im Kopf?","Nicht mitzählen. Na gut, doch."],
-pferd:["Die Wettannahme ist geöffnet!","Setzt klug. Oder nach Farbe."]});
+pferd:["Die Wettannahme ist geöffnet!","Setzt klug. Oder nach Farbe."],
+frage:["{a}, du bestimmst.","{a}, lass dir was einfallen.","Das Wort hat {a}."]});
 
 // ---------- Hilfen ----------
 const norm=x=>String(x||"").toLowerCase().replace(/^\s*(ein|eine|einen|der|die|das|den)\s+/,"").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"");
@@ -2557,22 +2567,22 @@ function rennen(seed){let a=seed>>>0;const R=()=>{a=a+0x6D2B79F5|0;let t=Math.im
   return{sieger:z.indexOf(9.4),pos:(i,t)=>{const u=Math.min(1,Math.max(0,t/z[i]));return Math.min(1,u+(w[i][0]*Math.sin(u*Math.PI*2+w[i][2])+w[i][1]*Math.sin(u*Math.PI*4+w[i][2]))*u*(1-u)*4)}}}
 
 // ---------- Spielleiter: Ablauf ----------
-const limit=()=>{const c=S.c;return c.k==="malen"?75:c.k==="bombe"||c.k==="pferd"&&c.ph===2?0:c.ph===2.5?20:c.ph===2?25:K[c.k].s};
+const limit=()=>Math.round(limit0()*({kurz:.6,lang:1.8,ohne:0}[S.zeit]??1));
+const limit0=()=>{const c=S.c;return c.ph===0?60:c.k==="malen"?75:c.k==="bombe"||c.k==="pferd"&&c.ph===2?0:c.ph===2.5?20:c.ph===2?25:K[c.k].s};
 function miniDeal(c){ // Zusatzdaten für neue Karten
   if(c.k==="malen"){const b=P(c.a).b!=null;c.wo=pull(b?"bild":"malen");S.byAi=false;c.dr="";c.fa=[];c.gn={};c.dp=0;if(b)c.art=botBild(c.wo);c.x=nm(c.a)+" malt. Was ist das?"}
-  if(c.k==="bombe"){c.n=0;c.used=[];c.lo=[];c.cur=one(here())}
+  if(c.k==="bombe"){c.n=0;c.endAt=0;c.used=[];c.lo=[];c.cur=one(here())}
   if(c.k==="stopp"){c.ziel=5+rnd(8);c.x="Stopp die Uhr bei genau "+c.ziel+" Sekunden."}
   if(c.k==="pferd"){c.pf=mix(PF.map((_,i)=>i)).slice(0,4);c.x="Auf wen setzt du?"}}
-function miniVote(id,v){
-  const c=S.c;
-  if(c.k==="malen"){if(!v||typeof v!=="object"||!(v.n>(c.gn[id]||0)))return false;const x=str(v.x,40);if(!x)return false;c.gn[id]=v.n;
-    if(trifft(x,c.wo)){c.vt[id]=Object.keys(c.vt).length+1;return true}c.fa=[...c.fa,[id,x]].slice(-5);return true}
-  if(!v||typeof v!=="object"||v.n!==c.n||id!==c.cur)return false;const x=str(v.x,30),n=norm(x);
-  if(n.length<2||c.mu&&!x.toLowerCase().includes(c.mu)||c.used.includes(n))return false;
-  c.used.push(n);c.lo=[...c.lo,[id,x]].slice(-4);bombeWeiter(id);return true}
-function bombeWeiter(von){const c=S.c,h=here().filter(i=>i!==von),g=h.filter(i=>i!==c.vor);c.vor=von;c.cur=one(g.length?g:h)||von;c.n++;bombBot()}
-function bombBot(read=0){const c=S.c,p=P(c.cur),n=c.n;if(!p||p.b==null)return;
-  later("bb",()=>{if(S.v!=="play"||S.c!==c||c.ph!==1||c.n!==n||S.paused)return;const f=c.bot.filter(w=>!c.used.includes(norm(w)));if(f.length&&miniVote(p.id,{n,x:one(f)}))push()},read*.8+1100+Math.random()*2600+(Math.random()<.15?2500:0))}
+function miniVote(id,v){ // nur Kritzelei: raten
+  const c=S.c;if(c.k!=="malen"||!v||typeof v!=="object"||!(v.n>(c.gn[id]||0)))return false;const x=str(v.x,40);if(!x)return false;c.gn[id]=v.n;
+  if(trifft(x,c.wo)){c.vt[id]=Object.keys(c.vt).length+1;return true}c.fa=[...c.fa,[id,x]].slice(-5);return true}
+function geben(i){ // Bombe weiterreichen, das macht nur der Spielleiter
+  const c=S.c,h=here(),r=S.p.map(p=>p.id),j=r.indexOf(c.cur);
+  if(i===undefined)for(let k=1;k<=r.length;k++){const z=r[(j+k)%r.length];if(h.includes(z)){i=z;break}}
+  if(!i||i===c.cur||!h.includes(i))return;c.cur=i;c.n++;blip(520);bombBot()}
+function bombBot(read=0){const c=S.c,p=P(c.cur),n=c.n;if(!p||p.b==null)return; // Bots „sagen“ ihr Wort, weitergeben muss der Spielleiter
+  later("bb",()=>{if(S.v!=="play"||S.c!==c||c.ph!==1||c.n!==n||S.paused)return;const l=c.bot||["Äh …","Moment …","Mir fällt nichts ein!","Brezn?","Passt schon, weiter!"],f=l.filter(w=>!c.used.includes(w)),x=one(f.length?f:l);c.used.push(x);c.lo=[...c.lo,[p.id,x]].slice(-3);push()},read*.8+900+Math.random()*2400)}
 function botMalt(read=0){const c=S.c,ges=c.art.reduce((a,s)=>a+s.p.length/2,0),st=Math.max(2,Math.ceil(ges/62));
   const go=()=>{if(S.v!=="play"||S.c!==c||c.ph!==1||S.paused)return;c.dp=Math.min(ges,c.dp+st);c.dr=encArt(teil(c.art,c.dp));push();if(c.dp<ges)later("mal",go,600)};later("mal",go,read*.7+500)}
 function malBots(read=0){const c=S.c;need().filter(i=>P(i).b!=null&&c.vt[i]===undefined).forEach((id,j)=>{const kann=Math.random()<.78;let n=c.gn[id]||0;
@@ -2584,17 +2594,18 @@ function phase(line=""){ // Bots und Uhr für die aktuelle Phase starten
   const c=S.c,read=voice?line.length*62:line.length*28;
   if(c.ph===3){next(line);return}
   if(S.paused)return;
-  if(c.k==="bombe"){const now=Date.now();if(!c.endAt)c.endAt=now+read+17000+rnd(22000);else if(c.endAt-now<3000)c.endAt=now+6000+rnd(9000);later("dl",solve,c.endAt-now);bombBot(read);return}
+  if(c.ph===0){if(auto()&&limit())later("dl",solve,limit()*1000+read);return}
+  if(c.k==="bombe"){const now=Date.now();if(!c.endAt)c.endAt=now+read+20000+rnd(30000);else if(c.endAt-now<3000)c.endAt=now+6000+rnd(9000);later("dl",solve,c.endAt-now);bombBot(read);return}
   if(c.k==="pferd"&&c.ph===2){later("dl",solve,RENNEN);return}
   if(c.k==="malen"){if(c.art)botMalt(read);malBots(read)}else botsPlay(read);
-  if(auto()||c.k==="malen")later("dl",solve,limit()*1000+read)}
+  if((auto()||c.k==="malen")&&limit())later("dl",solve,limit()*1000+read)}
 function miniSolve(c,w,v,miss){ // Ergebnis der neuen Spiele: {L, pre, cost} oder {eigen:true,...} oder null = Zwischenphase
-  if(c.k==="bombe"){const z=c.used.length;return{L:[c.cur],pre:"BUMM! "+(z?"Nach "+z+(z===1?" Wort. ":" Wörtern. "):""),cost:3}}
+  if(c.k==="bombe"){return{L:[c.cur],pre:"BUMM! "+(c.n?"Sie ging "+c.n+" Mal weiter. ":""),cost:wert("bombe")}}
   if(c.k==="malen"){const wort=c.wo.split("|")[0],o=v.sort((a,b)=>a[1]-b[1]);c.rev=[...o.map(([i,x])=>[i,"als "+x+". erkannt"]),...miss.map(i=>[i,"nicht erkannt"])];
-    return o.length||!w.length?{L:miss,pre:"Es war „"+wort+"“. ",cost:2}:{L:[c.a],pre:"Es war „"+wort+"“. Keiner hat es erkannt. ",cost:3}}
+    return o.length||!w.length?{L:miss,pre:"Es war „"+wort+"“. ",cost:wert("malen")}:{L:[c.a],pre:"Es war „"+wort+"“. Keiner hat es erkannt. ",cost:wert("malen")+1}}
   if(c.k==="stopp"){const f=x=>(x/1000).toFixed(2).replace(".",","),d=v.map(([i,x])=>[i,x,Math.abs(x-c.ziel*1000)]).sort((a,b)=>a[2]-b[2]),m=d.length?d[d.length-1][2]:0;
     c.rev=[...d.map(([i,x,y])=>[i,f(x)+" s ("+(x<c.ziel*1000?"−":"+")+f(y)+")"]),...miss.map(i=>[i,"nicht gestoppt"])];
-    return{L:[...(d.length>1||!miss.length?d.filter(x=>x[2]===m).map(x=>x[0]):[]),...miss],pre:d.length&&d[0][2]<=100?nm(d[0][0])+" trifft fast auf den Punkt! ":"",cost:2}}
+    return{L:[...(d.length>1||!miss.length?d.filter(x=>x[2]===m).map(x=>x[0]):[]),...miss],pre:d.length&&d[0][2]<=100?nm(d[0][0])+" trifft fast auf den Punkt! ":"",cost:wert("stopp")}}
   const pn=h=>PF[c.pf[h]][0];
   if(c.ph===1){if(!v.length)return{L:[],pre:"Keiner hat gesetzt. "};
     c.bets=v.map(([i,x])=>[i,+x[0],+x[2]]);c.seed=rnd(1e9);c.sg=rennen(c.seed).sieger;c.ph=2;c.vt={};c.x="Und los!";c.h="";push();speak("Und los!");phase();return null}
@@ -2625,7 +2636,7 @@ function malflaeche(cv){ // Finger oder Maus
   cv.onpointermove=e=>{if(!s||e.pointerId!==s.id)return;e.preventDefault();for(const q of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const[x,y]=at(q),n=s.p.length;if(Math.abs(x-s.p[n-2])+Math.abs(y-s.p[n-1])>=6)s.p.push(x,y)}bild.neu=true;zeig();if(s.p.length%80<2&&voll())s=null};
   cv.onpointerup=cv.onpointercancel=e=>{if(s&&e.pointerId===s.id){s=null;kunstSenden()}}}
 function buehne(){
-  const box=$("bild"),da=G.k==="bombe"||G.k==="malen"||G.k==="pferd"&&G.ph>1,maler=G.k==="malen"&&G.a===Me.id&&G.ph<3;
+  const box=$("bild"),da=G.ph>0&&(G.k==="bombe"||G.k==="malen")||G.k==="pferd"&&G.ph>1,maler=G.k==="malen"&&G.a===Me.id&&G.ph<3;
   const key=!da?"":G.g+":"+G.i+(G.k==="malen"?maler?"m":"z":G.k==="bombe"?G.ph:"r");
   if(key!==bild.k){
     clearInterval(bild.t);cancelAnimationFrame(bild.r);bild={k:key,dr:null,f:0,art:null};box.replaceChildren();box.className=da?G.k:"";box.hidden=!da;
@@ -2649,17 +2660,14 @@ function buehne(){
   if(G.k==="malen"){if(!maler&&G.dr!==bild.dr){bild.dr=G.dr;paint($("cv"),decArt(G.dr))}
     $("feed").replaceChildren(...(G.ph<3?G.fa:[]).map(([i,x])=>{const p=spieler(i),d=el("span");d.append(face(p[4],p[1]),x);return d}))}
   if(G.k==="bombe"){const p=spieler(G.cur),ich=G.cur===Me.id;$("halter").replaceChildren(face(p[4],p[1]),el("b",G.ph===3?p[1]:ich?"Du hast die Bombe!":p[1]+" hat die Bombe"));
-    if(G.ph<3&&ich&&bild.n!==G.n){try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}blip(880,.12);$("bw")&&$("bw").focus({preventScroll:true})}bild.n=G.n;
+    if(G.ph<3&&ich&&bild.n!==G.n){try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}blip(880,.12)}bild.n=G.n;
     $("feed").replaceChildren(...G.lo.map(([i,x])=>{const q=spieler(i),d=el("span");d.append(face(q[4],q[1]),x);return d}))}}
 function miniInput(pk){ // eigene Eingaben, bleiben beim Neuzeichnen erhalten
   const box=$("in"),dran=G.w.includes(Me.id),neu=(k,c)=>{if(inKey===k)return false;inKey=k;clearTimeout(rfx);box.replaceChildren();box.className=c||"";return true};
   $("card").classList.toggle("heiss",G.k==="bombe"&&G.ph===1&&G.cur===Me.id);
-  if(G.k==="bombe"&&G.ph===1){
-    if(neu(pk+"b","zeile")){const f=el("form"),i=el("input"),b=el("button","Weg damit!","main"),h=el("p","","klein");i.id="bw";i.maxLength=30;i.autocomplete="off";i.setAttribute("autocorrect","off");i.setAttribute("aria-label","Dein Wort");h.id="bh";h.setAttribute("role","status");f.append(i,b,h);box.append(f);
-      f.onsubmit=e=>{e.preventDefault();const x=str(i.value,30),n=norm(x);let m="";
-        if(G.cur!==Me.id)m="Schon mal gut. Schick es ab, sobald die Bombe bei dir ist.";else if(n.length<2)m="Tipp ein Wort ein.";else if(G.mu&&!x.toLowerCase().includes(G.mu))m="Da fehlt "+G.mu.toUpperCase()+".";else if(G.us.includes(n))m="Das war schon.";
-        h.textContent=m;if(m){i.focus();return}send({n:G.n,x});i.value="";i.focus()}}
-    $("bw").placeholder=G.cur===Me.id?G.mu?"Wort mit "+G.mu.toUpperCase():"Schnell!":"Schon überlegen";if(G.cur===Me.id&&bild.h!==G.n){bild.h=G.n;$("bh").textContent=""}return true}
+  if(G.k==="bombe"&&G.ph===1){ // Weitergeben kann nur der Spielleiter
+    if(neu(pk+"b"+(S?"h":""),"bombein")){const p=el("p");p.id="ansage";box.append(p);if(S){const b=el("button","Bombe weitergeben","main");b.id="weg";b.onclick=()=>{geben();push()};box.append(b)}}
+    $("ansage").textContent=G.cur===Me.id?"Sag es laut!":S?"Hat "+spieler(G.cur)[1]+" etwas gesagt? Dann gib weiter.":"";return true}
   if(G.k==="malen"&&G.ph===1){
     if(G.a===Me.id){neu(pk+"m");return true}
     if(!dran){neu("");return true}
@@ -2681,16 +2689,62 @@ function miniInput(pk){ // eigene Eingaben, bleiben beim Neuzeichnen erhalten
   return false}
 addEventListener("resize",()=>{const c=$("cv");if(c&&G)paint(c,bild.art||decArt(G.dr))});
 function miniView(c){
-  if(c.k==="bombe")return{cur:c.cur,n:c.n,mu:c.mu,lo:c.lo,us:c.used.slice(-80)};
+  if(c.k==="bombe")return{cur:c.cur,n:c.n,lo:c.lo};
   if(c.k==="malen")return{wo:c.wo,bu:c.wo.split("|")[0].length,dr:c.dr,fa:c.fa};
   if(c.k==="pferd")return{pf:c.pf,seed:c.ph>1?c.seed:0,bets:c.ph>1?c.bets:[]};
   return{}}
 function warte(open){ // Zeile über der Spielerliste
   const ich=G.w.includes(Me.id)&&!G.got.includes(Me.id);
-  if(G.k==="bombe")return G.cur===Me.id?"Schnell, tipp ein Wort!":"Die Bombe tickt …";
+  if(G.ph===0)return ich?"Du bist dran.":"Gleich geht es los.";
+  if(G.k==="bombe")return G.cur===Me.id?"Schnell, sag ein Wort!":"Die Bombe tickt …";
   if(G.k==="malen")return G.a===Me.id?"Du malst. "+G.got.length+" von "+G.w.length+" haben es erkannt.":G.got.length+" von "+G.w.length+" haben es erkannt.";
   if(G.k==="pferd"&&G.ph===2)return"Das Rennen läuft …";
   return(ich?"Du bist dran. ":"")+G.got.length+" von "+G.w.length+(G.w.length===1?" ist fertig.":" sind fertig.")}
+
+// ===== Selber bestimmen =====
+// [Erklärung, Platzhalter] für alle Spiele, bei denen ihr die Aufgabe selbst stellen könnt
+const FRAGE={
+wer:["Wer von euch würde eher …? Schreib den Rest.","… im Urlaub sein Handy verlieren?"],
+nie:["Ich hab noch nie … Schreib den Rest.","… im Kino geweint."],
+raus:["Stell eine Frage. Wer nicht antworten will, kassiert.","Deine Frage"],
+autor:["Gib ein Thema vor, zu dem alle etwas schreiben.","z. B. Die schlechteste Ausrede"],
+blitz:["Was sollen alle nennen?","z. B. eine Biersorte"],
+bombe:["Was muss man sagen, wenn man die Bombe hat?","z. B. Automarken"],
+malen:["Was willst du malen? Die anderen sehen es nicht.","Dein Begriff"],
+kamera:["Was sollen alle holen?","z. B. einen Löffel"],
+regel:["Denk dir eine Regel für die nächsten 5 Deckel aus.","z. B. Keine Namen sagen"]};
+const IHR={wer:1,nie:1,raus:1,regel:1}; // hier fragt ihr von Haus aus selbst
+const AUSRED=["Dazu sage ich nichts ohne meinen Anwalt.","Das wüsstest du wohl gern.","Frag meine Mutter.","Ja. Nein. Vielleicht.","Das war 2019 und es war dunkel.","Ich bin nur wegen der Brezn hier."];
+const quelle=k=>!FRAGE[k]?"karten":S.q&&S.q[k]||(IHR[k]?"ihr":"karten");
+const wert=k=>S.n&&S.n[k]!=null?S.n[k]:K[k].n;
+function einst(o){const n={},q={};for(const k in K){if(o.n&&o.n[k]>=1&&o.n[k]<=9&&K[k].n)n[k]=Math.round(o.n[k]);if(o.q&&["ihr","karten"].includes(o.q[k])&&FRAGE[k])q[k]=o.q[k]}return{n,q,zeit:["kurz","normal","lang","ohne"].includes(o.zeit)?o.zeit:"normal"}}
+const satz=(k,t)=>{t=str(t,120).replace(/^[\s.…]+/,"");
+  if(k==="wer")return"… "+t.replace(/^wer (von (euch|uns) )?würde eher[\s.…:]*/i,"").replace(/[?.!\s]+$/,"")+"?";
+  if(k==="nie")return"… "+t.replace(/^ich habe? noch nie[\s.…:]*/i,"").replace(/[?.!\s]+$/,"")+".";return t};
+function regelAn(c){S.rules.push({x:c.x,from:S.i,to:S.i+5});c.ph=3}
+function frei(c,t){ // eigene Aufgabe einsetzen
+  const k=c.k;t=satz(k,t);c.bot=null;c.ai=false;
+  if(k==="malen"){c.wo=t.replace(/[|;]/g," ").trim();c.art=null;if(P(c.a).b!=null)c.a=one(humans())||c.a;c.x=nm(c.a)+" malt. Was ist das?"}
+  else if(k==="raus")c.x=nm(c.a)+": "+t;
+  else if(k==="blitz")c.x="Nennt "+t.replace(/^nennt\s+/i,"").replace(/[.!?]+$/,"")+".";
+  else{c.x=t;if(k==="bombe")c.mu=""}}
+const kartenText=c=>{const k=c.k,x=c.x;return k==="malen"?c.wo.split("|")[0]:k==="raus"?x.slice(nm(c.a).length+2):k==="blitz"?x.replace(/^Nennt /,"").replace(/\.$/,""):x.replace(/^… /,"")};
+const vorschlag=k=>{const l=k==="regel"?C.regel.filter(x=>!/\{/.test(x)):C[k],x=one(l);return(k==="malen"?x.split("|")[0]:Array.isArray(x)?x[0]:x).replace(/^… /,"")};
+function eigene(k){const o=(load("lr-eigen")||{})[k]||[];S.eb=S.eb||{};const f=o.filter(x=>!(S.eb[k]||[]).includes(x));if(!f.length)return"";const x=one(f);S.eb[k]=[...(S.eb[k]||[]),x];return x}
+function frageFertig(c){ // die Frage steht, jetzt sind alle dran
+  const v=c.vt[c.fr];c.x=c.alt.x;c.h=c.alt.h;c.vt={};
+  if(v&&v.x){frei(c,v.x);if(c.k!=="malen")c.vn=nm(c.fr)}else c.ai=c.alt.ai;
+  c.ph=1;if(c.k==="regel")regelAn(c);push();const l=K[c.k].t+". "+c.x;speak(l);phase(l)}
+function einstellungen(){ // Lobby: jedes Spiel einzeln
+  const off=S.off||[],kn=Object.keys(K);$("spn").textContent=kn.length-off.length+" von "+kn.length+" an";
+  const j=JSON.stringify([off,S.n,S.q,S.u]);
+  if(einstellungen.j!==j){einstellungen.j=j;$("spiele").replaceChildren(...kn.map(k=>{
+    const z=el("div",null,"sp"),an=!off.includes(k),t=el("button",K[k].t,"nam");t.setAttribute("aria-pressed",String(an));t.onclick=()=>{S.off=an?kn.length-off.length>1?[...off,k]:off:off.filter(x=>x!==k);push()};z.append(t);
+    if(an&&FRAGE[k]){const b=el("button",quelle(k)==="ihr"?"Ihr fragt":"Karten","qu"+(quelle(k)==="ihr"?" ihr":""));b.setAttribute("aria-label",K[k].t+": Aufgaben von "+(quelle(k)==="ihr"?"euch":"fertigen Karten")+", antippen zum Wechseln");b.onclick=()=>{S.q={...S.q,[k]:quelle(k)==="ihr"?"karten":"ihr"};push()};z.append(b)}else z.append(el("span"));
+    if(an&&K[k].n){const d=el("div",null,"stu"),w=wert(k),s=x=>()=>{S.n={...S.n,[k]:Math.max(1,Math.min(9,w+x))};push()},m=el("button","−"),p=el("button","+");m.setAttribute("aria-label",K[k].t+": weniger");p.setAttribute("aria-label",K[k].t+": mehr");m.onclick=s(-1);p.onclick=s(1);m.disabled=w<=1;p.disabled=w>=9;d.append(m,el("b",w),p);z.append(d)}else z.append(el("span"));
+    return z}))}
+  const o=load("lr-eigen")||{},l=Object.entries(o).flatMap(([k,a])=>FRAGE[k]?a.map(x=>[k,x]):[]);$("ein").textContent=l.length?l.length+(l.length===1?" Karte":" Karten"):"noch keine";
+  $("eil").replaceChildren(...l.map(([k,x])=>{const d=el("li"),b=el("button","×");b.setAttribute("aria-label","Karte löschen");b.onclick=()=>{const q=load("lr-eigen")||{};q[k]=(q[k]||[]).filter(y=>y!==x);save("lr-eigen",q);draw()};d.append(el("b",K[k].t+": "),el("span",x),b);return d}))}
 
 // ===== Netz: kleiner MQTT-Client über WebSocket, vier Vermittler gleichzeitig, einer reicht, Inhalte verschlüsselt =====
 const BROKER=window.LR_BROKER||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io/mqtt","wss://test.mosquitto.org:8081/mqtt"];
@@ -2762,18 +2816,18 @@ function uniq(n){n=str(n,14)||"Gast";let x=n,i=2;while(S.p.some(p=>p.n.toLowerCa
 const auto=()=>S.gl!=="ich",hostKey=()=>"lr-host-"+(S.code||"solo");
 function openRoom(solo){
   const o=load("lr-set")||{};
-  S={v:"lobby",g:rid(),e:Date.now(),code:"",p:[],u:o.u==="Punkt"?"Punkt":"Schluck",len:[10,20,35].includes(o.len)?o.len:20,call:!!o.call,off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:["ki","toni","ich"].includes(o.gl)&&!(solo&&o.gl==="ich")?o.gl:"ki",out:[],ai:null};
+  S={v:"lobby",g:rid(),e:Date.now(),code:"",p:[],u:o.u==="Punkt"?"Punkt":"Schluck",len:o.len>=3&&o.len<=100?Math.round(o.len):20,...einst(o),call:!!o.call,off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:["ki","toni","ich"].includes(o.gl)&&!(solo&&o.gl==="ich")?o.gl:"ki",out:[],ai:null};
   S.p.push({id:Me.id,n:uniq(Me.nm),s:0});
-  if(solo){S.call=false;mix(BOTS.map((_,i)=>i)).slice(0,3).forEach(addBot);voice=true;claim();begin();return}
+  if(solo){S.call=false;mix([0,1,2,3]).slice(0,3).forEach(addBot);voice=true;claim();begin();return}
   for(let i=0;i<6;i++)S.code+=ABC[crypto.getRandomValues(new Uint8Array(1))[0]&31];
   code=S.code;voice=auto();setUrl("#"+code);claim();wire();push()}
-function addBot(b){if(S.p.length<12&&!S.p.some(p=>p.b===b))S.p.push({id:"bot"+b,n:uniq(BOTS[b].n),s:0,b})}
+function addBot(b,n){if(S.p.length<12&&(n||!S.p.some(p=>p.b===b)))S.p.push({id:"bot"+(n?rid():b),n:uniq(n||BOTS[b].n),s:0,b})}
 const T={};function later(k,f,ms){clearTimeout(T[k]);T[k]=setTimeout(()=>{if(S)f()},ms)}
 function stopTimers(){for(const k in T)clearTimeout(T[k])}
 const toni=(k,m={})=>one(TONI[k]).replace(/\{([abx])\}/g,(q,x)=>m[x]||"");
 function begin(){
   stopTimers();Object.assign(S,{v:"play",g:rid(),i:-1,bag:[],pool:load("lr-pool")||{},turn:[],log:[],rules:[],last:"",paused:false});S.p.forEach(p=>p.s=0);
-  save("lr-set",{u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[]});if(S.gl==="ki")geminiKey?aiCards():freeCards();deal()}
+  save("lr-set",{u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],n:S.n,q:S.q,zeit:S.zeit});if(S.gl==="ki")geminiKey?aiCards():freeCards();deal()}
 function pull(k){
   if(S.ai&&S.ai[k]&&S.ai[k].length&&Math.random()<(geminiKey?.7:.5)){S.byAi=true;return S.ai[k].shift()}
   S.pool[k]=(S.pool[k]||[]).filter(i=>i<C[k].length);S.byAi=false;
@@ -2785,15 +2839,19 @@ function deal(){
   const H=humans();let k;
   if(!S.bag.length){const geht=x=>(x!=="kamera"&&x!=="regel")||(S.call&&H.length>1),alle=Object.keys(K).filter(geht),an=alle.filter(x=>!(S.off||[]).includes(x));S.bag=mix(an.length?an:alle)}
   if(S.bag[S.bag.length-1]===S.last&&S.bag.length>1)S.bag.unshift(S.bag.pop());k=S.bag.pop();
+  if(S.wunsch&&K[S.wunsch]){S.bag.push(k);k=S.wunsch}S.wunsch="";
   S.last=k;S.rules=S.rules.filter(r=>r.to>=S.i);
   S.byAi=false;const a=k==="ssp"||k==="malen"&&Math.random()<.6?one(H):turn(),b=one(here().filter(i=>i!==a))||a,q=C[k]&&k!=="malen"?pull(k):null;
-  const put=s=>s.replace(/\{([abn])\}/g,(m,x)=>x==="a"?nm(a):x==="b"?nm(b):amt(K[k].n,S.u));
+  const put=s=>s.replace(/\{([abn])\}/g,(m,x)=>x==="a"?nm(a):x==="b"?nm(b):amt(wert(k),S.u));
   const c=S.c={k,a,b,ph:1,vt:{},rev:[],res:"",hit:[],q:"",say:null,h:put(K[k].h),
     x:MINI.includes(k)?q?q[0]:"":k==="ssp"?nm(a)+" gegen "+nm(b):k==="reflex"?"Wer ist noch wach?":k==="blitz"?"Nennt "+q[0]+".":k==="raus"?nm(a)+": "+q[0]:k==="luege"?nm(a)+" erzählt etwas":k==="autor"||k==="schaetz"?q[0]:put(q),
     bot:k==="raus"||k==="autor"||k==="blitz"?q[1]:k==="bombe"?q[2]:null,mu:k==="bombe"?q[1]:"",sol:k==="schaetz"?q[1]:null,unit:k==="schaetz"?q[2]:""};
-  miniDeal(c);c.ai=!!S.byAi;c.mod=auto()?(S.i===0?toni("start"):toni(k,{a:nm(a),b:nm(b)})):"";
-  if(k==="regel")S.rules.push({x:c.x,from:S.i,to:S.i+5});
-  if(k==="regel")c.ph=3;
+  miniDeal(c);c.ai=!!S.byAi;
+  { // Woher kommt die Aufgabe: eigene Karte, ein Mitspieler oder fertige Karte
+    const ei=FRAGE[k]&&eigene(k);
+    if(ei)frei(c,ei);
+    else if(quelle(k)==="ihr"){c.fr=k==="raus"?b:a;if(P(c.fr).b==null){c.ph=0;c.vs=kartenText(c);c.alt={x:c.x,h:c.h,ai:c.ai};c.ai=false;c.x=nm(c.fr)+(k==="malen"?" sucht sich etwas zum Malen aus …":k==="regel"?" denkt sich eine Regel aus …":k==="raus"?" fragt "+nm(a)+" …":" überlegt sich etwas …");c.h=FRAGE[k][0]}else c.vn=nm(c.fr)}}c.mod=auto()?(S.i===0?toni("start"):c.ph===0?toni("frage",{a:nm(c.fr)}):toni(k,{a:nm(a),b:nm(b)})):"";
+  if(k==="regel"&&c.ph)regelAn(c);
   push();const line=(c.mod?c.mod+" ":"")+K[k].t+". "+c.x;speak(line);phase(line)}
 const talking=()=>{try{return voice&&speechSynthesis.speaking}catch(e){return false}};
 function next(line=""){if(!auto()||S.paused)return;let w=0;
@@ -2802,6 +2860,7 @@ function next(line=""){if(!auto()||S.paused)return;let w=0;
 function need(){ // wer muss gerade etwas tun
   const c=S.c,h=here();
   if(c.ph===3)return[];
+  if(c.ph===0)return h.filter(i=>i===c.fr);
   if(c.k==="raus")return h.filter(i=>i===c.a);
   if(c.k==="luege")return c.ph===1?h.filter(i=>i===c.a):h.filter(i=>i!==c.a);
   if(c.k==="ssp")return h.filter(i=>i===c.a||i===c.b);
@@ -2813,6 +2872,7 @@ function need(){ // wer muss gerade etwas tun
 function ask(){ // welche Eingabe die Handys zeigen
   const c=S.c,all=S.p.map(p=>[p.id,p.n]);
   if(c.ph===3)return null;
+  if(c.ph===0)return{t:"text",ph:FRAGE[c.k][1],b:[["",c.k==="malen"?"Das male ich":c.k==="regel"?"Regel gilt!":"Fragen"]],vs:c.vs};
   if(c.k==="wer"||(c.k==="autor"&&c.ph===2))return{t:"pick",o:all};
   if(c.k==="nie")return{t:"pick",o:[["ja","Schon gemacht"],["nein","Noch nie"]]};
   if(c.k==="luege")return c.ph===2?{t:"pick",o:[["w","Stimmt"],["l","Gelogen"]]}:{t:"text",ph:"Deine Behauptung",b:[["w","Das ist wahr"],["l","Das ist gelogen"]]};
@@ -2827,7 +2887,7 @@ function ask(){ // welche Eingabe die Handys zeigen
 const turnKey=()=>S.g+":"+S.i+":"+S.c.ph;
 function vote(id,r,v){
   if(!S||S.v!=="play"||r!==turnKey()||S.c.ph===3||!need().includes(id)||S.c.vt[id]!==undefined&&!["pick","wette"].includes(ask().t))return;
-  if(S.c.k==="bombe"||S.c.k==="malen")return miniVote(id,v);
+  if(S.c.ph&&(S.c.k==="bombe"||S.c.k==="malen"))return miniVote(id,v);
   const q=ask();let x;
   if(q.t==="pick"){if(!q.o.some(o=>o[0]===v))return;x=v}
   else if(q.t==="wette"){if(!/^[0-3]:[1-3]$/.test(v))return;x=v}
@@ -2843,12 +2903,12 @@ function botsPlay(read=0){
   w.forEach((id,j)=>{if(c.vt[id]!==undefined)return;const B=BOTS[P(id).b];
     later("b"+id,()=>{if(S.v!=="play"||turnKey()!==key)return;
       let v;const lead=[...S.p].sort((x,y)=>y.s-x.s)[0].id,oth=S.p.filter(p=>p.id!==id).map(p=>p.id);
-      if(c.k==="wer")v=B.n==="Günni"&&lead!==id?lead:one(oth);
+      if(c.k==="wer")v=B.n==="Bertl"&&lead!==id?lead:one(oth);
       else if(c.k==="nie")v=Math.random()<B.ja?"ja":"nein";
-      else if(c.k==="autor"){if(c.ph===2)v=one(oth);else{c.used=c.used||[];const f=c.bot.filter(x=>!c.used.includes(x)),x=one(f.length?f:c.bot);c.used.push(x);v={x,b:""}}}
+      else if(c.k==="autor"){if(c.ph===2)v=one(oth);else{c.used=c.used||[];const l=c.bot||AUSRED,f=l.filter(x=>!c.used.includes(x)),x=one(f.length?f:l);c.used.push(x);v={x,b:""}}}
       else if(c.k==="luege")v=c.ph===2?one(["w","l"]):{x:pull("luege"),b:one(["w","l"])};
-      else if(c.k==="raus")v=Math.random()<.15?false:{x:one(c.bot),b:""};
-      else if(c.k==="blitz")v={x:one(c.bot),b:""};
+      else if(c.k==="raus")v=Math.random()<.15?false:{x:one(c.bot||AUSRED),b:""};
+      else if(c.k==="blitz")v={x:one(c.bot||["Keine Ahnung","Bier","Brezn","Weiß ich nicht","Das da drüben"]),b:""};
       else if(c.k==="ssp")v=one(["s","t","p"]);
       else if(c.k==="pferd")v=c.ph===1?rnd(4)+":"+(1+rnd(3)):one(oth);
       else if(c.k==="stopp")v=Math.round(c.ziel*1000*(1+(Math.random()+Math.random()+Math.random()-1.5)*(.06+B.klug*.25)));
@@ -2858,11 +2918,12 @@ function botsPlay(read=0){
 function hit(i,n){const p=P(i);if(p&&n){p.s+=n;S.log.push({p:i,n,i:S.i});S.c.hit.push(i)}}
 function solve(){
   const c=S.c;if(S.v!=="play"||c.ph===3)return;
-  const w=need(),n=K[c.k].n,v=Object.entries(c.vt).filter(([i])=>P(i)),miss=w.filter(i=>c.vt[i]===undefined);let L=[],pre="",m2=0,m=null;
+  if(c.ph===0){frageFertig(c);return}
+  const w=need(),n=wert(c.k),v=Object.entries(c.vt).filter(([i])=>P(i)),miss=w.filter(i=>c.vt[i]===undefined);let L=[],pre="",m2=0,m=null;
   if(MINI.includes(c.k)){m=miniSolve(c,w,v,miss);if(!m)return;L=m.L;pre=m.pre;m2=m.cost||0}
   // Zwischenphasen
   if(c.k==="autor"&&c.ph===1){
-    if(v.length){const hu=v.filter(([i])=>P(i).b==null),pickd=one(hu.length&&Math.random()<.65?hu:v);c.au=pickd[0];c.q=pickd[1].x;c.ph=2;c.vt={};c.h="Wer hat das geschrieben? Falsch geraten kostet "+amt(1,S.u)+". Raten alle richtig, kassiert der Autor "+amt(2,S.u)+".";push();speak(c.q+" … Wer war’s?");phase(c.q);return}
+    if(v.length){const hu=v.filter(([i])=>P(i).b==null),pickd=one(hu.length&&Math.random()<.65?hu:v);c.au=pickd[0];c.q=pickd[1].x;c.ph=2;c.vt={};c.h="Wer hat das geschrieben? Falsch geraten kostet "+amt(n,S.u)+". Raten alle richtig, kassiert der Autor "+amt(n+1,S.u)+".";push();speak(c.q+" … Wer war’s?");phase(c.q);return}
     pre="Keiner hat etwas geschrieben. "}
   if(c.k==="luege"&&c.ph===1){const s=c.vt[c.a];
     if(s){c.q=s.x;c.truth=s.b;c.ph=2;c.vt={};c.h="Wahrheit oder Lüge? Falsch geraten kostet "+amt(n,S.u)+". Raten alle richtig, kassiert "+nm(c.a)+".";push();speak(nm(c.a)+" sagt: "+c.q);phase(c.q);return}
@@ -2870,7 +2931,7 @@ function solve(){
   else if(c.k==="wer"){const t={};v.forEach(([,x])=>t[x]=(t[x]||0)+1);const m=Math.max(0,...Object.values(t));L=Object.keys(t).filter(i=>t[i]===m&&P(i));c.rev=Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([i,x])=>[i,x===1?"1 Stimme":x+" Stimmen"])}
   else if(c.k==="nie"){L=v.filter(x=>x[1]==="ja").map(x=>x[0]);c.rev=v.map(([i,x])=>[i,x==="ja"?"Schon gemacht":"Noch nie"])}
   else if(c.k==="raus"){const x=c.vt[c.a];if(x)c.q=x.x;else L=[c.a]}
-  else if(c.k==="autor"&&c.ph===2){const g=v.filter(([i])=>i!==c.au),bad=g.filter(x=>x[1]!==c.au).map(x=>x[0]);pre="Das war "+nm(c.au)+". ";if(g.length&&!bad.length){L=[c.au];m2=2}else L=bad;c.rev=g.map(([i,x])=>[i,"tippte auf "+nm(x)])}
+  else if(c.k==="autor"&&c.ph===2){const g=v.filter(([i])=>i!==c.au),bad=g.filter(x=>x[1]!==c.au).map(x=>x[0]);pre="Das war "+nm(c.au)+". ";if(g.length&&!bad.length){L=[c.au];m2=n+1}else L=bad;c.rev=g.map(([i,x])=>[i,"tippte auf "+nm(x)])}
   else if(c.k==="luege"){const bad=v.filter(x=>x[1]!==c.truth).map(x=>x[0]);pre=c.truth==="w"?"Das stimmt wirklich. ":"Das war gelogen. ";L=v.length&&!bad.length?[c.a]:bad;c.rev=v.map(([i,x])=>[i,x==="w"?"Stimmt":"Gelogen"])}
   else if(c.k==="blitz"){const f=x=>x.x.toLowerCase().replace(/[^a-zäöüß0-9]/g,""),t={};v.forEach(([,x])=>t[f(x)]=(t[f(x)]||0)+1);L=[...v.filter(x=>t[f(x[1])]>1).map(x=>x[0]),...miss];c.rev=[...v.map(([i,x])=>[i,x.x]),...miss.map(i=>[i,"nichts"])]}
   else if(c.k==="schaetz"){const d=v.map(([i,x])=>[i,x,Math.abs(x-c.sol)]).sort((a,b)=>a[2]-b[2]),m=d.length?d[d.length-1][2]:0;const f=x=>c.unit==="J"?String(x):x.toLocaleString("de-DE");pre="Richtig: "+f(c.sol)+(c.unit==="J"?"":" "+c.unit)+". ";L=[...(m?d.filter(x=>x[2]===m).map(x=>x[0]):[]),...miss];c.rev=[...d.map(x=>[x[0],f(x[1])]),...miss.map(i=>[i,"nichts"])]}
@@ -2922,8 +2983,8 @@ async function aiLine(){const c=S.c,key=S.g+S.i,back=c.mod;c.mod="…";let x="";
 
 // ---------- Senden und Empfangen ----------
 function view(){
-  const g={v:S.v,g:S.g,e:S.e,auto:auto(),u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],ai:S.gl==="ki"&&!!geminiKey,h:Me.id,code:S.code,p:S.p.map(p=>[p.id,p.n,p.s,on(p)?1:0,p.b==null?-1:p.b]),mod:S.v==="end"?S.mod:""};
-  if(S.v==="play"){const c=S.c,w=need();Object.assign(g,{i:S.i,k:c.k,ph:c.ph,x:c.x,how:c.h,q:c.q,a:c.a,ask:ask(),w,got:w.filter(i=>c.vt[i]!==undefined),res:c.res,rev:c.rev,hit:c.hit,kc:c.ai,mod:c.mod,say:c.say,pz:S.paused,s:(auto()||c.k==="malen")&&c.ph<3?limit():0,...miniView(c),rules:S.rules.filter(r=>r.from<S.i).map(r=>r.x+(r.to>S.i?" (noch "+(r.to-S.i+1)+" Deckel)":" (letzter Deckel)"))})}
+  const g={v:S.v,g:S.g,e:S.e,auto:auto(),u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],n:S.n,q:S.q,zeit:S.zeit,ai:S.gl==="ki"&&!!geminiKey,h:Me.id,code:S.code,p:S.p.map(p=>[p.id,p.n,p.s,on(p)?1:0,p.b==null?-1:p.b]),mod:S.v==="end"?S.mod:""};
+  if(S.v==="play"){const c=S.c,w=need();Object.assign(g,{i:S.i,k:c.k,ph:c.ph,x:c.x,how:c.h,q:c.q,a:c.a,ask:ask(),w,got:w.filter(i=>c.vt[i]!==undefined),res:c.res,rev:c.rev,hit:c.hit,kc:c.ai,vn:c.vn||"",mod:c.mod,say:c.say,pz:S.paused,s:(auto()||c.k==="malen")&&c.ph<3?limit():0,...miniView(c),rules:S.rules.filter(r=>r.from<S.i).map(r=>r.x+(r.to>S.i?" (noch "+(r.to-S.i+1)+" Deckel)":" (letzter Deckel)"))})}
   return g}
 function push(){if(!S)return;G=view();const j=JSON.stringify(G);if(j!==lastJ){lastJ=j;save(hostKey(),{at:Date.now(),Me,S});save("lr-last",{at:Date.now(),k:S.code||"solo"});net&&net.send({G})}draw()}
 const tell=()=>{if(net&&!S&&wantIn)net.send({id:Me.id,nm:Me.nm,r:mine.r,v:mine.v,hi:G?0:1})};
@@ -2947,7 +3008,7 @@ function stepDown(){ // jemand anderes leitet inzwischen
   stopTimers();hush();save(hostKey(),null);save("lr-g-"+code,{id:Me.id});S=null;G=null;lastJ="";era=0;lastZ=0;wantIn=true;joinAt=Date.now();mine={r:"",v:null};wire();note("Jemand anderes leitet die Runde jetzt. Du spielst normal weiter.");setTimeout(()=>note(""),6000);draw()}
 function takeOver(){
   const o=G,play=o.v==="play";
-  S={v:o.v,g:rid(),e:Math.max(Date.now(),era+1),took:true,code,p:o.p.map(([id,n,s,,b])=>b>=0&&BOTS[b]?{id,n:str(n,14),s:+s||0,b}:{id,n:str(n,14),s:+s||0}),u:o.u==="Punkt"?"Punkt":"Schluck",len:+o.len||20,call:!!o.call,off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:["ki","toni","ich"].includes(o.gl)?o.gl:"toni",out:[],ai:null,mod:"",i:(+o.i||0)-1,bag:[],pool:load("lr-pool")||{},turn:[],log:[],rules:[],last:"",paused:false};
+  S={v:o.v,g:rid(),e:Math.max(Date.now(),era+1),took:true,code,p:o.p.map(([id,n,s,,b])=>b>=0&&BOTS[b]?{id,n:str(n,14),s:+s||0,b}:{id,n:str(n,14),s:+s||0}),u:o.u==="Punkt"?"Punkt":"Schluck",len:+o.len||20,call:!!o.call,...einst(o),off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:["ki","toni","ich"].includes(o.gl)?o.gl:"toni",out:[],ai:null,mod:"",i:(+o.i||0)-1,bag:[],pool:load("lr-pool")||{},turn:[],log:[],rules:[],last:"",paused:false};
   wantIn=false;gone=false;lastJ="";voice=auto();S.p.forEach(p=>{if(p.id!==o.h)seenAt[p.id]=Date.now()});claim();
   if(play){if(S.gl==="ki")freeCards();deal()}else push();wire()}
 // Nur ein Tab darf gleichzeitig spielen, der neueste gewinnt
@@ -2964,7 +3025,7 @@ async function wire(){
   netNote()}
 setInterval(()=>{ // Lebenszeichen, damit niemand verloren geht
   if(S&&S.code){if(net){net.send({G:G||view()});if(S.took)net.toHosts({take:S.e})}push();check()}
-  if(S){if(S.v==="play"&&S.c.k==="bombe"&&S.c.ph===1&&!S.paused&&!here().includes(S.c.cur)){bombeWeiter(S.c.cur);push()}} // Bombe nie bei jemandem ohne Verbindung lassen
+  if(S){if(S.v==="play"&&S.c.k==="bombe"&&S.c.ph===1&&!S.paused&&!here().includes(S.c.cur)){geben();push()}} // Bombe nie bei jemandem ohne Verbindung lassen
   else if(wantIn){tell();if(bild.art&&bild.art.length){bild.neu=true;kunstSenden()}if(!G)draw();const g=G&&Date.now()-(seenAt.h||0)>12000;if(g||g!==gone){gone=g;draw()}}},3500);
 function enter(){Me.nm=str($("me").value,14);if(!Me.nm){$("me").focus();note("Trag zuerst deinen Namen ein.");return false}save("lr-name",Me.nm);note("");return true}
 function join(c){
@@ -2984,7 +3045,7 @@ function speak(t){if(!t||!voice||!S||!auto()||!window.speechSynthesis)return;hus
 const HAT=['<path d="M8 17q12-14 24 0z" fill="#2b0d0a"/><path d="M12 29q8 6 16 0-8-4-16 0" fill="#7a4a1d"/>','<circle cx="20" cy="7" r="6" fill="#ddd"/><path d="M8 17q12-13 24 0z" fill="#ddd"/><g fill="none" stroke="#2b0d0a" stroke-width="1.5"><circle cx="15" cy="20" r="4"/><circle cx="25" cy="20" r="4"/></g>','<path d="M7 21a13 13 0 0 1 26 0" fill="none" stroke="#2b0d0a" stroke-width="3"/><rect x="4" y="18" width="6" height="10" rx="3" fill="#2b0d0a"/><rect x="30" y="18" width="6" height="10" rx="3" fill="#2b0d0a"/>','<path d="M20 8V2" stroke="#2b0d0a" stroke-width="2"/><circle cx="20" cy="3" r="2.5" fill="#c92a1e"/><rect x="10" y="16" width="20" height="8" rx="3" fill="#2b0d0a"/>','<ellipse cx="20" cy="13" rx="17" ry="4" fill="#5b1230"/><path d="M11 13q9-16 18 0z" fill="#5b1230"/>','<path d="M9 16q11-12 22 0l7 1-7 1H9z" fill="#1d3fbf"/>'];
 const HUE=["#f2a71b","#7ec4cf","#f08a5d","#b8d060","#d7a6e8","#f5d76e","#8fb8f0","#f2a0b5"];
 function face(b,n){ // nur feste Grafiken, Namen kommen als Text
-  const s=el("span",null,"face");if(b>=0&&BOTS[b]){s.style.background=BOTS[b].c;s.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="21" r="2" fill="#fff"/><circle cx="25" cy="21" r="2" fill="#fff"/><circle cx="15" cy="21" r="1.3" fill="#2b0d0a"/><circle cx="25" cy="21" r="1.3" fill="#2b0d0a"/><path d="M14 30q6 4 12 0" fill="none" stroke="#2b0d0a" stroke-width="2"/>'+HAT[b]+"</svg>"}
+  const s=el("span",null,"face");if(b>=0&&BOTS[b]){s.style.background=BOTS[b].c;s.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="21" r="2" fill="#fff"/><circle cx="25" cy="21" r="2" fill="#fff"/><circle cx="15" cy="21" r="1.3" fill="#2b0d0a"/><circle cx="25" cy="21" r="1.3" fill="#2b0d0a"/><path d="M14 30q6 4 12 0" fill="none" stroke="#2b0d0a" stroke-width="2"/>'+(HAT[BOTS[b].hat]||"")+"</svg>"}
   else{const h=G?Math.max(0,G.p.findIndex(p=>p[1]===n)):0;s.style.background=HUE[h%8];s.textContent=[...n][0]?.toUpperCase()||"?"}return s}
 const note=x=>{$("note").textContent=x};
 function netNote(){const u=net&&net.up();$("dot").className=u?"ok":"";$("dot").hidden=!code;$("dott").textContent=!code||u?"":"Verbinde …";if(net&&S){const[a,b]=net.count();$("srv").textContent=u?a+" von "+b+" Servern erreichbar, einer reicht. Lass diese Seite während des Spiels offen.":""}}
@@ -3008,10 +3069,9 @@ function lobby(){
   $("plist").replaceChildren(...G.p.map(([id,n,,o,b])=>{const l=el("li");l.append(face(b,n),el("span",n+(id===Me.id?" (du)":""),o?"":"off"));if(h&&id!==Me.id){const x=el("button","×","x");x.setAttribute("aria-label",n+" entfernen");x.onclick=()=>{S.p=S.p.filter(p=>p.id!==id);if(b<0)S.out.push(id);push()};l.append(x)}return l}));
   $("ainote").hidden=!G.ai;$("cnt").textContent=G.p.length<3?"Noch "+(3-G.p.length)+(G.p.length===2?" Person oder Bot":" Leute oder Bots")+", dann kann es losgehen.":"";
   if(!h)return;
-  $("bots").replaceChildren(...BOTS.map((b,i)=>{const inn=S.p.some(p=>p.b===i),x=el("button");x.append(face(i,b.n),el("span",b.n));x.setAttribute("aria-pressed",String(inn));x.disabled=!inn&&S.p.length>=12;x.onclick=()=>{if(inn)S.p=S.p.filter(p=>p.b!==i);else addBot(i);push()};return x}));
-  for(const g of["gl","unit","len","call"])for(const b of $(g).children)b.setAttribute("aria-pressed",String(b.dataset.v===String({gl:S.gl,unit:S.u,len:S.len,call:S.call}[g])));
-  const off=S.off||[],kn=Object.keys(K);$("spn").textContent=kn.length-off.length+" von "+kn.length+" Spielen an";
-  $("spiele").replaceChildren(...kn.map(k=>{const b=el("button",K[k].t);b.setAttribute("aria-pressed",String(!off.includes(k)));b.onclick=()=>{S.off=off.includes(k)?off.filter(x=>x!==k):kn.length-off.length>1?[...off,k]:off;push()};return b}));
+  $("bots").replaceChildren(...BOTS.slice(0,4).map((b,i)=>{const inn=S.p.some(p=>p.b===i),x=el("button");x.append(face(i,b.n),el("span",b.n));x.setAttribute("aria-pressed",String(inn));x.disabled=!inn&&S.p.length>=12;x.onclick=()=>{if(inn)S.p=S.p.filter(p=>p.b!==i);else addBot(i);push()};return x}));
+  for(const g of["gl","unit","len","call","zeit"])for(const b of $(g).children)b.setAttribute("aria-pressed",String(b.dataset.v===String({gl:S.gl,unit:S.u,len:S.len,call:S.call,zeit:S.zeit||"normal"}[g])));
+  einstellungen();
   $("aibox").hidden=$("thbox").hidden=S.gl!=="ki";$("go").disabled=S.p.length<3}
 function play(){
   const key=G.g+":"+G.i,pk=key+":"+G.ph,h=!!S;
@@ -3019,7 +3079,7 @@ function play(){
   if(dealt!==key){dealt=key;blip(330);$("card").classList.remove("in");void $("card").offsetWidth;$("card").classList.add("in");scrollTo({top:0,behavior:"smooth"})}
   $("host").hidden=!G.mod;$("mod").textContent=G.mod||"";
   $("kind").textContent=K[G.k]?K[G.k].t:"";$("txt").textContent=(G.k==="wer"||G.k==="nie"?"":"")+G.x;$("how").textContent=G.how;$("how").hidden=G.ph===3&&!!G.res;
-  $("kc").hidden=!G.kc;$("quote").hidden=!G.q;$("quote").textContent=G.q?"„"+G.q+"“":"";$("res").textContent=G.res;$("res").hidden=!G.res;
+  $("kc").hidden=!G.kc&&!G.vn;$("kc").textContent=G.vn?(G.k==="regel"?"Regel von ":"Frage von ")+G.vn:"Von der KI erfunden";$("quote").hidden=!G.q;$("quote").textContent=G.q?"„"+G.q+"“":"";$("res").textContent=G.res;$("res").hidden=!G.res;
   $("rev").replaceChildren(...(G.ph===3?G.rev:[]).map(([i,x])=>{const p=G.p.find(p=>p[0]===i)||["","?",0,0,-1],l=el("li",null,G.hit.includes(i)?"bad":"");l.append(face(p[4],p[1]),el("b",p[1]),el("span",x));return l}));
   const sp=G.say&&G.p.find(p=>p[0]===G.say[0]);$("say").hidden=!sp;if(sp)$("say").replaceChildren(face(sp[4],sp[1]),el("span",sp[1]+": "+G.say[1]));
   if(shown!==pk){shown=pk;clearInterval(tick);if(G.ph===3&&G.res&&G.k!=="bombe")blip(G.hit.includes(Me.id)?160:660,.25);
@@ -3028,9 +3088,9 @@ function play(){
   buehne();input(pk);
   const open=G.ph<3&&G.w.length>0;
   $("wait").textContent=G.pz?"Pause.":open||G.k==="pferd"&&G.ph===2?warte():G.auto?"Gleich geht es weiter.":h?"":"Der Spielleiter dreht den nächsten Deckel um.";
-  const wj=JSON.stringify([G.p,G.hit,open&&G.got,h,G.cur,G.ph]);if(wj!==whoJ){whoJ=wj;$("who").replaceChildren(...G.p.map(([id,n,s,o,b])=>{const x=el(h?"button":"div",null,"pl"+(G.hit.includes(id)?" hit":"")+(o?"":" off"));const t=el("span",n,"nm");x.append(face(b,n),t,el("b",s));if(open&&G.got.includes(id))x.append(el("i","✓"));if(h){x.setAttribute("aria-label",n+", "+amt(s,G.u)+". Antippen gibt 1 dazu");x.onclick=()=>{hit(id,1);push()}}if(G.k==="bombe"&&G.ph===1&&G.cur===id)x.classList.add("hit");return x}))}
-  $("tip").textContent=h?"Name antippen gibt "+amt(1,G.u)+" extra, zum Beispiel bei Regelbruch.":"";
-  $("ctl").hidden=!h;if(h){const renn=G.k==="pferd"&&G.ph===2;$("next").disabled=renn;$("next").textContent=renn?"Das Rennen läuft …":open?(G.k==="bombe"?"Bombe jetzt zünden":G.got.length?"Auflösen":"Überspringen"):G.i+1<G.len?"Nächster Deckel":"Zur Abrechnung";$("pause").hidden=!G.auto;$("pause").textContent=G.pz?"Weiterspielen":"Pause";$("undo").disabled=!S.log.length}
+  const wj=JSON.stringify([G.p,G.hit,open&&G.got,h,G.cur,G.ph]);if(wj!==whoJ){whoJ=wj;$("who").replaceChildren(...G.p.map(([id,n,s,o,b])=>{const x=el(h?"button":"div",null,"pl"+(G.hit.includes(id)?" hit":"")+(o?"":" off"));const t=el("span",n,"nm");x.append(face(b,n),t,el("b",s));if(open&&G.got.includes(id))x.append(el("i","✓"));if(h){const bo=G.k==="bombe"&&G.ph===1;x.setAttribute("aria-label",n+", "+amt(s,G.u)+(bo?". Antippen gibt die Bombe hierher":". Antippen gibt 1 dazu"));x.onclick=()=>{if(bo)geben(id);else hit(id,1);push()}}if(G.k==="bombe"&&G.ph===1&&G.cur===id)x.classList.add("hit");return x}))}
+  $("tip").textContent=h&&G.k==="bombe"&&G.ph===1?"Name antippen gibt die Bombe direkt an diese Person.":h?"Name antippen gibt "+amt(1,G.u)+" extra, zum Beispiel bei Regelbruch.":"";
+  $("ctl").hidden=$("wahll").hidden=!h;if(h){if($("wahl").value!==(S.wunsch||""))$("wahl").value=S.wunsch||"";const renn=G.k==="pferd"&&G.ph===2;$("next").disabled=renn;$("next").textContent=renn?"Das Rennen läuft …":open?(G.ph===0?"Fertige Karte nehmen":G.k==="bombe"?"Bombe jetzt zünden":G.got.length?"Auflösen":"Überspringen"):G.i+1<G.len?"Nächster Deckel":"Zur Abrechnung";$("pause").hidden=!G.auto;$("pause").textContent=G.pz?"Weiterspielen":"Pause";$("undo").disabled=!S.log.length}
   $("rules").hidden=!G.rules.length;$("rl").replaceChildren(...G.rules.map(x=>el("li",x)))}
 function send(v){mine={r:G.g+":"+G.i+":"+G.ph,v};blip(440);if(S){vote(Me.id,mine.r,v);check();push()}else{tell();draw()}}
 function input(pk){
@@ -3040,7 +3100,7 @@ function input(pk){
   if(k===inKey)return;inKey=k;clearTimeout(rfx);box.replaceChildren();box.className="";if(!act)return;
   if(q.t==="pick"){box.className="picks";for(const[v,n]of q.o){if((G.k==="autor"||G.k==="pferd")&&v===Me.id)continue;const b=el("button",n);b.dataset.v=v;b.setAttribute("aria-pressed",String(my&&mine.v===v));b.onclick=()=>send(v);box.append(b)}
     if(G.k==="autor"&&G.q===Me.txt)box.prepend(el("p","Pst, das ist deine. Tipp irgendwen an, damit es keiner merkt."));return}
-  if(my){box.append(el("p","Abgegeben. Warten auf die anderen."));return}
+  if(my){box.append(el("p",G.ph===0?"Abgeschickt, gleich geht es los.":"Abgegeben. Warten auf die anderen."));return}
   if(q.t==="reflex"){const b=el("button","Bereit","pad");box.append(b);let st=0,t0=0;
     b.onpointerdown=e=>{e.preventDefault();if(st===0){st=1;b.textContent="Warte auf Blau …";b.classList.add("w");rfx=setTimeout(()=>{st=2;b.textContent="Jetzt!";b.className="pad go";t0=performance.now();rfx=setTimeout(()=>send(9999),6000)},1800+Math.random()*3200)}
       else{clearTimeout(rfx);send(st===1?9999:Math.max(1,Math.round(performance.now()-t0)))}};
@@ -3048,6 +3108,7 @@ function input(pk){
   const f=el("form"),i=el("input");i.id="ans";i.maxLength=120;i.autocomplete="off";i.placeholder=q.ph;i.setAttribute("aria-label",q.ph);if(q.t==="num")i.inputMode="numeric";f.append(i);
   const go=b=>{if(q.t==="num"){const n=num(i.value);if(n===null){i.focus();return}send(n)}else{const x=str(i.value,120);if(!x){i.focus();return}Me.txt=x;send({x,b})}};
   for(const[v,n]of q.b){const b=el("button",n,"main");b.type=q.b.length===1?"submit":"button";if(q.b.length>1)b.onclick=()=>go(v);f.append(b)}
+  if(q.vs!==undefined){let z=0;const b=el("button","Vorschlag holen","quiet");b.type="button";b.onclick=()=>{i.value=z++?vorschlag(G.k):q.vs||vorschlag(G.k);i.focus()};f.append(b)}
   if(q.no){const b=el("button",q.no,"quiet");b.type="button";b.onclick=()=>send(false);f.append(b)}
   f.onsubmit=e=>{e.preventDefault();if(q.b.length===1)go(q.b[0][0])};box.append(f)}
 function end(){
@@ -3063,10 +3124,15 @@ $("jf").onsubmit=e=>{e.preventDefault();if(enter())join($("code").value)};
 $("invb").onclick=()=>{if(enter())join($("invc").textContent)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(url());$("copy").textContent="Kopiert"}catch(e){$("copy").textContent=url()}setTimeout(()=>$("copy").textContent="Link kopieren",2500)};
 $("share").hidden=!navigator.share;$("share").onclick=()=>navigator.share({title:"PW Game",text:"Komm in meine Runde! Raumcode: "+code,url:url()}).catch(()=>{});
-for(const[g,f]of[["gl",v=>{S.gl=v;voice=v!=="ich"}],["unit",v=>S.u=v],["len",v=>S.len=+v],["call",v=>S.call=v==="true"]])$(g).onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v){f(v);push()}};
+for(const[g,f]of[["gl",v=>{S.gl=v;voice=v!=="ich"}],["unit",v=>S.u=v],["len",v=>{S.len=+v;$("lenx").value=""}],["zeit",v=>S.zeit=v],["call",v=>S.call=v==="true"]])$(g).onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v){f(v);push()}};
 $("aif").onsubmit=async e=>{e.preventDefault();geminiKey=$("key").value.trim();model="";if(!geminiKey){$("ais").textContent="Toni nutzt wieder die freie KI.";push();return}
   $("ais").textContent="Wird geprüft …";try{await gem('Antworte als JSON {"satz":"Hallo"}',15000);$("ais").textContent="Klappt. Toni denkt jetzt selbst ("+model+").";$("key").value=""}catch(x){geminiKey="";$("ais").textContent=(x.name==="AbortError"||x instanceof TypeError?"Google ist nicht erreichbar.":x.message)+" Toni nutzt so lange die freie KI."}if(S)push()};
-$("go").onclick=$("again").onclick=begin;$("take").onclick=takeOver;$("theme").onchange=()=>{theme=str($("theme").value,80)};
+$("go").onclick=$("again").onclick=begin;
+$("lenx").onchange=()=>{const n=Math.round(+$("lenx").value);if(n>=1){S.len=Math.max(3,Math.min(100,n));$("lenx").value=S.len;push()}};
+$("wahl").append(new Option("Zufall",""),...Object.keys(K).map(k=>new Option(K[k].t,k)));$("wahl").onchange=()=>{if(S)S.wunsch=$("wahl").value;push()};
+$("botf").onsubmit=e=>{e.preventDefault();const n=str($("botn").value,14);if(!n)return;if(S.p.length>=12){$("cnt").textContent="Mehr als 12 passen nicht rein.";return}addBot(4+rnd(4),n);$("botn").value="";push()};
+$("eik").append(...Object.keys(FRAGE).map(k=>new Option(K[k].t,k)));const eip=()=>$("eit").placeholder=FRAGE[$("eik").value][1];$("eik").onchange=eip;eip();
+$("eif").onsubmit=e=>{e.preventDefault();const k=$("eik").value,x=str($("eit").value,120);if(!x)return;const o=load("lr-eigen")||{};o[k]=[...(o[k]||[]),x].slice(-60);save("lr-eigen",o);$("eit").value="";$("eit").focus();draw()};$("take").onclick=takeOver;$("theme").onchange=()=>{theme=str($("theme").value,80)};
 $("back").onclick=()=>{if(!S.code){leave();return}S.v="lobby";push()};
 $("next").onclick=()=>{hush();if(S.c.ph<3&&need().length)solve();else deal()};
 $("pause").onclick=()=>{S.paused=!S.paused;if(S.paused){hush();stopTimers()}else if(S.c.ph===3)next();else{phase();check()}push()};
