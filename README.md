@@ -6,7 +6,7 @@ Trinkspiel für mehrere Handys. Link öffnen, Namen eintragen, mitspielen. Kein 
 
 - Bis zu 12 Leute, jeder am eigenen Handy, dazu 6 Bots
 - Toni leitet das Spiel, auf Wunsch mit KI-Karten, oder ihr leitet selbst
-- 12 Kartenarten, auch mit Punkten statt Alkohol
+- 11 Kartenarten, auch mit Punkten statt Alkohol
 
 Alles steckt in `index.html`. Eigene Karten lassen sich dort im Abschnitt „Inhalte“ ergänzen.
 
