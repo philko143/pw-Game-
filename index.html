@@ -79,16 +79,17 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 <p class="lab">Dabei</p><ul id="plist"></ul><p id="cnt"></p><p id="srv" class="small"></p><p id="ainote" class="small">In dieser Runde hilft Google Gemini mit. Eure Namen und Antworten werden dafür an Google geschickt.</p></div>
 <div id="hostbox">
 <p class="lab" style="margin-top:8px">Bots dazuholen</p><div id="bots"></div><form id="botf" class="zwei"><input id="botn" maxlength="14" autocomplete="off" placeholder="Eigener Bot, Name" aria-label="Name für einen eigenen Bot"><button>Dazu</button></form>
-<p class="lab">Wer ist Spielleiter?</p><div class="row pick" id="gl"><button data-v="reihum">Jeder mal, reihum</button><button data-v="ich">Immer ich</button><button data-v="toni">Reihum, Toni achtet auf die Zeit</button></div><p class="small">Der Spielleiter stellt die Fragen, gibt die Bombe weiter und bestimmt, wann es weitergeht.</p>
+<p class="lab">Wer ist Spielleiter?</p><div class="row pick" id="gl"><button data-v="main">Ein Main-Spielleiter</button><button data-v="reihum">Jeder mal, reihum</button><button data-v="toni">Reihum, Toni achtet auf die Zeit</button></div><div class="row pick" id="mainw"></div><p class="small">Der Spielleiter gibt die Bombe weiter und bestimmt, wann es weitergeht.</p>
+<div id="fragb"><p class="lab">Wer stellt Fragen, malt und behauptet?</p><div class="row pick" id="frag"><button data-v="alle">Alle reihum</button><button data-v="leiter">Nur der Main-Spielleiter</button></div></div>
 <p class="lab">Wer sucht das nächste Spiel aus?</p><div class="row pick" id="wahla"><button data-v="leiter">Der Spielleiter</button><button data-v="zufall">Der Zufall</button></div>
 <p class="lab">Steuerprüfung</p><div class="row pick" id="st"><button data-v="3">Alle 3 Deckel</button><button data-v="5">Alle 5</button><button data-v="8">Alle 8</button><button data-v="0">Nie</button></div><p class="small">Wer am wenigsten getrunken hat, muss nachlegen.</p>
 <p class="lab">Farbe</p><div class="row" id="farb"></div>
 <p class="lab">KI-Vorschläge</p><div class="row pick" id="ki"><button data-v="true">An</button><button data-v="false">Aus</button></div>
-<div id="thbox"><p class="small">Die KI stellt keine Fragen. Sie gibt dem Spielleiter nur Ideen für „Wer würde eher“ und „Ich hab noch nie“. Kostenlos, ohne Konto, eure Namen werden nicht mitgeschickt.</p><input id="theme" maxlength="80" autocomplete="off" placeholder="Thema, z. B. Skiurlaub oder WG" aria-label="Thema für die KI-Vorschläge"></div>
+<div id="thbox"><p class="small">Die KI stellt keine Fragen. Sie gibt dem, der dran ist, nur Ideen für „Wer würde eher“ und „Ich hab noch nie“. Kostenlos, ohne Konto, eure Namen werden nicht mitgeschickt.</p><input id="theme" maxlength="80" autocomplete="off" placeholder="Thema, z. B. Skiurlaub oder WG" aria-label="Thema für die KI-Vorschläge"></div>
 <details id="aibox"><summary>Bessere Vorschläge mit Google Gemini</summary><p class="small">Mit einem eigenen Schlüssel von Google Gemini gibt es auch Ideen für „Raus damit“ und „Wer hat’s geschrieben?“, und Toni kommentiert jede Runde. Den Schlüssel bekommst du bei <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Er bleibt auf diesem Gerät und ist nach dem Neuladen weg.</p><form id="aif"><input id="key" type="password" autocomplete="off" placeholder="Gemini-Schlüssel" aria-label="Gemini-Schlüssel"><button>Verbinden</button></form><p class="small" id="ais" role="status"></p></details>
 <p class="lab">Gezählt wird in</p><div class="row pick" id="unit"><button data-v="Schluck">Schlucken</button><button data-v="Punkt">Punkten, ohne Alkohol</button></div>
 <p class="lab">Seht oder hört ihr euch?</p><div class="row pick" id="call"><button data-v="true">Ja, im Call oder Raum</button><button data-v="false">Nein, nur im Spiel</button></div><p class="small">Bei Ja kommen Regeln und Suchaufgaben dazu.</p>
-<details id="spbox" class="kasten"><summary>Spiele einstellen: <span id="spn"></span></summary><p class="small">Name antippen: Spiel an oder aus. „Ihr“ heißt, der Spielleiter denkt sich die Aufgabe aus. Mit − und + legst du fest, was eine Niederlage kostet. Bei Wetten ist es der höchste Einsatz.</p><div id="spiele"></div><p class="small">„Neue Regel“ und „Hol’s vor die Kamera“ kommen nur, wenn ihr euch seht oder hört.</p></details>
+<details id="spbox" class="kasten"><summary>Spiele einstellen: <span id="spn"></span></summary><p class="small">Name antippen: Spiel an oder aus. „Ihr“ heißt, einer von euch denkt sich die Aufgabe aus. Mit − und + legst du fest, was eine Niederlage kostet. Bei Wetten ist es der höchste Einsatz.</p><div id="spiele"></div><p class="small">„Neue Regel“ und „Hol’s vor die Kamera“ kommen nur, wenn ihr euch seht oder hört.</p></details>
 <details id="eibox" class="kasten"><summary>Eigene Karten: <span id="ein"></span></summary><p class="small">Schreib vorher Fragen, Regeln oder Malbegriffe. Sie tauchen als Vorschlag auf und bleiben auf diesem Gerät gespeichert.</p><form id="eif"><select id="eik" aria-label="Für welches Spiel"></select><div class="zwei"><input id="eit" maxlength="120" autocomplete="off" aria-label="Eigene Karte"><button>Dazu</button></div></form><ul id="eil"></ul></details>
 <p class="lab">Wie lange?</p><div class="row pick" id="len"><button data-v="10">10 Deckel</button><button data-v="20">20 Deckel</button><button data-v="35">35 Deckel</button><input id="lenx" type="number" min="3" max="100" inputmode="numeric" placeholder="Eigene Zahl" aria-label="Eigene Anzahl Deckel"></div>
 <p class="lab">Bedenkzeit</p><div class="row pick" id="zeit"><button data-v="kurz">Kurz</button><button data-v="normal">Normal</button><button data-v="lang">Lang</button><button data-v="ohne">Ohne Uhr</button></div>
@@ -123,6 +124,7 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 <p id="say"></p></div>
 <div><p id="wait"></p><div id="who"></div><p id="tip" class="small"></p>
 <div id="ctl" class="row"><button class="main" id="next"></button><button class="quiet" id="pause"></button><button class="quiet" id="undo">Rückgängig</button><button class="quiet" id="nehm">Ich übernehme kurz</button><button class="quiet" id="stop">Beenden</button></div>
+<label id="mainl">Main-Spielleiter <select id="mains"></select></label>
 <div id="rules"><b>Gilt gerade</b><ul id="rl"></ul></div></div>
 </section>
 <style>#blasen{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#blasen i{position:absolute;bottom:-60px;width:var(--g);height:var(--g);left:var(--l);border-radius:50%;background:var(--hell);opacity:.06;animation:steig var(--d) linear infinite;animation-delay:var(--v)}@keyframes steig{to{transform:translateY(-115vh) translateX(30px)}}
@@ -132,8 +134,9 @@ ul,ol{list-style:none;margin:0;padding:0}.row{display:flex;flex-wrap:wrap;gap:10
 #treffer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin:2px 0 14px}#treffer div{display:grid;justify-items:center;gap:3px;font-weight:700;font-size:15px;animation:fall .55s cubic-bezier(.2,1.5,.5,1) backwards}#treffer.ruhig div{animation:none}@keyframes fall{from{transform:translateY(-50px) scale(.4);opacity:0}to{transform:none;opacity:1}}#treffer .face{width:64px;height:64px;font-size:28px;box-shadow:0 0 0 4px var(--akzent)}#treffer .ich .face{box-shadow:0 0 0 5px var(--titel)}#treffer em{font-style:normal;background:var(--titel);color:var(--karte);border-radius:16px;padding:3px 12px;font-size:17px;white-space:nowrap}
 .pl{background:linear-gradient(90deg,var(--sand) var(--f),var(--karte) 0)}.pl.hit{background:var(--akzent)}.pl u{position:absolute;right:8px;top:-12px;text-decoration:none;font-size:19px;transform:rotate(14deg)}#rev .stimm{background:linear-gradient(90deg,var(--sand) var(--w),transparent 0);border-radius:8px;padding:7px 8px}
 #in.wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}#in.wahl button{display:grid;justify-items:center;align-content:center;gap:4px;padding:10px 4px;min-height:86px;background:var(--sand);color:var(--ink);font-size:13px;line-height:1.15;border-radius:18px;hyphens:auto}#in.wahl button i{font-style:normal;font-size:30px;line-height:1.1}#in.wahl button:first-child{background:var(--haupt);color:var(--hauptt)}#in.wahl button[aria-pressed=true]{background:var(--akzent);color:var(--ink)}.wuerfel{font-size:72px;text-align:center;animation:wackel .7s ease-in-out infinite alternate;grid-column:1/-1;margin:14px 0}
-.vs{display:grid;gap:8px;margin-top:16px}#in .vs p{margin:0;font-size:14px}.vs button{text-align:left;font-weight:500;background:var(--sand);color:var(--ink);line-height:1.3;font-size:15px}.vs button em{font-style:normal;font-weight:700;font-size:12px;background:var(--haupt);color:var(--hauptt);border-radius:10px;padding:2px 8px;margin-right:8px}.vs .mehr{text-align:center;font-weight:700;background:none;text-decoration:underline;min-height:44px}.kn{display:grid;gap:10px}.wen{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}.wen button{display:flex;align-items:center;gap:8px;justify-content:center;font-size:16px;min-height:52px;overflow-wrap:anywhere}#in.gib .wen button{background:var(--sand);color:var(--ink);justify-content:flex-start;padding:6px 10px}#in.gib .wen span:not(.face){flex:1;text-align:left}#in.gib em{font-style:normal;font-weight:700;font-size:22px;color:var(--titel)}#in.gib .alles{width:100%;background:none;text-decoration:underline;font-size:14px;margin:6px 0}#gibok{width:100%}.ruck{animation:ruck .3s}@keyframes ruck{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.vs{display:grid;gap:8px;margin-top:16px}#in .vs p{margin:0;font-size:14px}.vs button{text-align:left;font-weight:500;background:var(--sand);color:var(--ink);line-height:1.3;font-size:15px}.vs button em{font-style:normal;font-weight:700;font-size:12px;background:var(--haupt);color:var(--hauptt);border-radius:10px;padding:2px 8px;margin-right:8px}.vs .mehr{text-align:center;font-weight:700;background:none;text-decoration:underline;min-height:44px}.kn{display:grid;gap:10px}.wen{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}.wen button{display:flex;align-items:center;gap:8px;justify-content:center;font-size:16px;min-height:52px;overflow-wrap:anywhere}#in.gib .wen button{background:var(--sand);color:var(--ink);justify-content:flex-start;padding:6px 10px}#in.gib .wen span:not(.face){flex:1;text-align:left}#in.gib em{font-style:normal;font-weight:700;font-size:22px;color:var(--titel)}#in.gib .alles{width:100%;background:none;text-decoration:underline;font-size:14px;margin:6px 0}#gibok{width:100%}#mainw{margin-top:10px}#mainw button{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border-radius:24px}#mainl{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}#mainl select{flex:1}.ruck{animation:ruck .3s}@keyframes ruck{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #in.setzen{display:grid;gap:12px}#in.setzen p{margin:0}.felder{display:grid;grid-template-columns:1fr 1fr;gap:8px}.felder button{min-height:60px;background:var(--sand);color:var(--ink);font-size:17px}.felder.roul button[style]{color:#fff}.felder button[aria-pressed=true]{outline:5px solid var(--akzent);outline-offset:-1px;box-shadow:0 0 0 7px var(--ink)}.felder.pferd button{display:grid;justify-items:center;gap:2px;font-size:15px;padding:8px}.felder .zahl{grid-column:1/-1;display:grid;grid-template-columns:1fr 96px;align-items:center;gap:10px;font-weight:700;font-size:15px;border-radius:14px;padding:8px 8px 8px 14px;background:var(--sand)}.felder .zahl.an{outline:5px solid var(--akzent)}.einsatz{display:grid;grid-template-columns:54px 1fr 54px auto;gap:8px;align-items:center;text-align:center}.einsatz b{font:400 38px/1 Chango,sans-serif;color:var(--titel)}.einsatz button{background:var(--sand);color:var(--ink);font-size:22px;padding:0 14px}.einsatz button:last-child{font-size:16px}#in input[type=range]{border:0;padding:0;min-height:34px;accent-color:var(--titel);background:none}.gross{font-size:64px;text-align:center;line-height:1.1}
+.keks svg{display:block;width:100%;max-width:330px;margin:auto}#bild.guss{text-align:center}#bild.kl .keks svg{max-width:220px}.pad.guss{background:#f06aa8;height:120px;font-size:24px}.pad.guss.w{background:#ff9cc8;color:var(--ink)}#bild.guss #feed{justify-content:center}#in.gussin{text-align:center}
 .rad svg{display:block;width:100%;max-width:330px;margin:auto}.rad{position:relative}#bild.kl .rad svg{max-width:190px}.wuerfel{line-height:1.2}@media(max-width:759px){body.fertig #next,body[data-v=lobby] #go{position:fixed;left:16px;right:16px;width:auto;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;margin:0;box-shadow:0 5px 0 var(--haupt2),0 0 0 6px var(--bg3),0 -14px 26px 14px var(--bg3)}body.fertig[data-v=play] main,body[data-v=lobby] main{padding-bottom:120px}}.rad::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-11px;border:11px solid transparent;border-top:20px solid var(--titel);z-index:1}#treff{transform-origin:150px 150px}#bild.roul{text-align:center}
 .amt{position:relative;border:3px solid var(--ink);border-radius:14px;padding:14px 14px 18px;background:repeating-linear-gradient(#fff 0 27px,var(--linie) 27px 28px);overflow:hidden}.pruefer{float:right;font-size:52px;line-height:1;margin:-4px 0 0 8px}.amt .titel{font:400 20px Chango,sans-serif;margin-bottom:10px}.zeil{display:grid;grid-template-columns:28px minmax(0,84px) 1fr 30px;gap:8px;align-items:center;padding:4px 0;font-weight:700;clear:right}.zeil .face{width:28px;height:28px;font-size:13px}.zeil>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.balk{height:14px;border-radius:7px;background:var(--sand);overflow:hidden}.balk i{display:block;height:100%;width:var(--w);background:var(--haupt);border-radius:7px}.live .balk i{animation:wachs .7s backwards}@keyframes wachs{from{width:0}}.live .zeil b{animation:auf .3s backwards}@keyframes auf{from{opacity:0}}.stempel{position:absolute;right:14px;bottom:10px;font:400 24px Chango,sans-serif;color:var(--titel);border:5px solid var(--titel);border-radius:10px;padding:2px 12px;transform:rotate(-7deg);background:#ffffffcc}.amt{padding-bottom:62px}.live .stempel{animation:stemp .35s 4.6s backwards}@keyframes stemp{from{transform:rotate(-7deg) scale(4);opacity:0}}
 #farb button{background:var(--b);color:#fff;border:4px solid var(--a)}#farb button[aria-pressed=true]{background:var(--a);color:#17171a}#next.leise{background:var(--deep);color:var(--hell);box-shadow:none;font-size:16px;min-height:48px}
@@ -2596,10 +2599,12 @@ function miniDeal(c){ // Zusatzdaten für neue Karten
   if(c.k==="bombe"){c.n=0;c.c0=0;c.endAt=0;c.used=[];c.lo=[];c.cur=one(here())}
   if(c.k==="stopp"){c.ziel=5+rnd(8);c.x="Stopp die Uhr bei genau "+c.ziel+" Sekunden."}
   if(c.k==="pferd"){c.pf=mix(PF.map((_,i)=>i)).slice(0,4);c.x="Auf wen setzt du?"}
+  if(c.k==="guss")gussStart(c);
   if(c.k==="roul")c.x="Worauf setzt du?";
   if(c.k==="steuer")c.x="Wer hat zu wenig getrunken?";}
 function miniVote(id,v){ // nur Kritzelei: raten
-  const c=S.c;if(c.k!=="malen"||!v||typeof v!=="object"||!(v.n>(c.gn[id]||0)))return false;const x=str(v.x,40);if(!x)return false;c.gn[id]=v.n;
+  const c=S.c;if(c.k==="guss"){if(id===c.cur&&v&&typeof v==="object"&&v.n===c.n)gussAdd(id,Math.max(3,Math.min(40,Math.round(+v.ms/75)||3)));return false}
+  if(c.k!=="malen"||!v||typeof v!=="object"||!(v.n>(c.gn[id]||0)))return false;const x=str(v.x,40);if(!x)return false;c.gn[id]=v.n;
   if(trifft(x,c.wo)){c.vt[id]=Object.keys(c.vt).length+1;return true}c.fa=[...c.fa,[id,x]].slice(-5);return true}
 function geben(i){ // Bombe weiterreichen, das macht nur der Spielleiter
   const c=S.c,h=here(),r=S.p.map(p=>p.id),j=r.indexOf(c.cur);
@@ -2620,6 +2625,7 @@ function phase(line=""){ // Bots und Uhr für die aktuelle Phase starten
   if(S.paused)return;
   if(c.ph<1){if(auto()&&limit())later("dl",solve,limit()*1000+read);return}
   if(c.k==="bombe"){const now=Date.now();if(!c.endAt)c.endAt=now+read+20000+rnd(30000);else if(c.endAt-now<3000)c.endAt=now+6000+rnd(9000);later("dl",solve,c.endAt-now);bombBot(read);return}
+  if(c.k==="guss"){gussZug(read);return}
   if(laeuft(c)){later("dl",solve,DAUER[c.k]);return}
   if(c.k==="malen"){if(c.art)botMalt(read);malBots(read)}else botsPlay(read);
   if((auto()||c.k==="malen")&&limit())later("dl",solve,limit()*1000+read)}
@@ -2631,6 +2637,7 @@ function miniSolve(c,w,v,miss){ // Ergebnis der neuen Spiele: {L, pre, cost} ode
     c.rev=[...d.map(([i,x,y])=>[i,f(x)+" s ("+(x<c.ziel*1000?"−":"+")+f(y)+")"]),...miss.map(i=>[i,"nicht gestoppt"])];
     return{L:[...(d.length>1||!miss.length?d.filter(x=>x[2]===m).map(x=>x[0]):[]),...miss],pre:d.length&&d[0][2]<=100?nm(d[0][0])+" trifft fast auf den Punkt! ":"",cost:wert("stopp")}}
   if(c.k==="steuer")return steuerSolve(c);
+  if(c.k==="guss")return gussSolve(c);
   return wettSolve(c,v)}
 
 // ---------- Anzeige der Minispiele ----------
@@ -2652,8 +2659,8 @@ function malflaeche(cv){ // Finger oder Maus
   cv.onpointermove=e=>{if(!s||e.pointerId!==s.id)return;e.preventDefault();for(const q of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const[x,y]=at(q),n=s.p.length;if(Math.abs(x-s.p[n-2])+Math.abs(y-s.p[n-1])>=6)s.p.push(x,y)}bild.neu=true;zeig();if(s.p.length%80<2&&voll())s=null};
   cv.onpointerup=cv.onpointercancel=e=>{if(s&&e.pointerId===s.id){s=null;kunstSenden()}}}
 function buehne(){
-  const box=$("bild"),da=G.k==="roul"&&G.ph>1||G.k==="steuer"||G.ph>0&&(G.k==="bombe"||G.k==="malen")||G.k==="pferd"&&G.ph>1,maler=G.k==="malen"&&G.a===Me.id&&G.ph<3;
-  const key=!da?"":G.g+":"+G.i+(G.k==="malen"?maler?"m":"z":G.k==="bombe"?G.ph:"r");
+  const box=$("bild"),da=G.k==="roul"&&G.ph>1||G.k==="steuer"||G.ph>0&&(G.k==="bombe"||G.k==="malen"||G.k==="guss")||G.k==="pferd"&&G.ph>1,maler=G.k==="malen"&&G.a===Me.id&&G.ph<3;
+  const key=!da?"":G.g+":"+G.i+(G.k==="malen"?maler?"m":"z":G.k==="bombe"||G.k==="guss"?G.ph:"r");
   if(key!==bild.k){
     clearInterval(bild.t);cancelAnimationFrame(bild.r);bild={k:key,dr:null,f:0,art:null};box.replaceChildren();box.className=da?G.k:"";box.hidden=!da;
     if(G.k==="malen"){
@@ -2666,6 +2673,7 @@ function buehne(){
       const f=el("div");f.id="feed";box.append(f)}
     if(G.k==="bombe"){const b=el("div",null,"bb");b.innerHTML=G.ph===3?KNALL:BOMBE;const h=el("p");h.id="halter";const l=el("div");l.id="feed";box.append(b,h,l);
       if(G.ph===3){if(!document.hidden)bumm();try{navigator.vibrate&&navigator.vibrate(G.hit.includes(Me.id)?500:80)}catch(e){}}else{let z=0;bild.t=setInterval(()=>{if(!G||!G.pz)blip(z++%2?1250:1500,.025)},560)}}
+    if(G.k==="guss")gussBuehne(box);
     showBuehne(box);
     if(G.k==="pferd"){const R=rennen(G.seed),t0=G.ph===2?performance.now():-1e9,B=[];
       G.pf.forEach((x,i)=>{const b=el("div",null,"bahn"),q=el("div",null,"ross");q.style.color=PF[x][1];q.innerHTML=PFERD;b.append(el("span",PF[x][0]),q);const m=G.bets.find(y=>y[0]===Me.id&&+y[1]===i);if(m)b.classList.add("mein");box.append(b);B.push([b,q,0])});
@@ -2676,6 +2684,7 @@ function buehne(){
   if(!da)return;
   if(G.k==="malen"){if(!maler&&G.dr!==bild.dr){bild.dr=G.dr;paint($("cv"),decArt(G.dr))}
     $("feed").replaceChildren(...(G.ph<3?G.fa:[]).map(([i,x])=>{const p=spieler(i),d=el("span");d.append(face(p[4],p[1]),x);return d}))}
+  if(G.k==="guss"){if(bild.vk!==G.n){bild.vk=G.n;bild.vor=0}gussZeig()}
   if(G.k==="bombe"){const p=spieler(G.cur),ich=G.cur===Me.id;$("halter").replaceChildren(face(p[4],p[1]),el("b",G.ph===3?p[1]:ich?"Du hast die Bombe!":p[1]+" hat die Bombe"));
     if(G.ph<3&&ich&&bild.n!==G.n){try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}blip(880,.12)}bild.n=G.n;
     $("feed").replaceChildren(...G.lo.map(([i,x])=>{const q=spieler(i),d=el("span");d.append(face(q[4],q[1]),x);return d}))}}
@@ -2684,6 +2693,7 @@ function miniInput(pk){ // eigene Eingaben, bleiben beim Neuzeichnen erhalten
   if(G.k==="bombe"&&G.ph===1){ // Weitergeben kann nur der Spielleiter
     const L=G.lead===Me.id;if(neu(pk+"b"+(L?"h":""),"bombein")){const p=el("p");p.id="ansage";box.append(p);if(L){const b=el("button","Bombe weitergeben","main");b.id="weg";b.onclick=()=>befehl("weg",{z:G.n});box.append(b)}}
     $("ansage").textContent=G.cur===Me.id?"Sag es laut!":L?"Hat "+spieler(G.cur)[1]+" etwas gesagt? Dann gib weiter.":"";return true}
+  if(G.k==="guss"&&G.ph===1){gussInput(pk,box,neu);return true}
   if(G.k==="malen"&&G.ph===1){
     if(G.a===Me.id){neu(pk+"m");return true}
     if(!dran){neu("");return true}
@@ -2706,13 +2716,16 @@ function miniView(c){
   if(c.k==="malen")return{wo:c.wo,bu:c.wo.split("|")[0].length,dr:c.dr,fa:c.fa};
   if(c.k==="wahl")return{sp:erlaubt()};
   if(c.k==="steuer")return{pr:pruefling()};
+  if(c.k==="guss")return{cur:c.cur,n:c.n,fill:c.fill,lo:c.lo,voll:c.voll};
   if(WETTE.includes(c.k))return{pf:c.pf,seed:c.ph>1?c.seed:0,zahl:c.ph>1?c.zahl:0,bets:c.ph>1?c.bets:[],wi:c.wi||{}};
   return{}}
 function warte(open){ // Zeile über der Spielerliste
   const ich=G.w.includes(Me.id)&&!G.got.includes(Me.id);
   if(G.ph===-1)return ich?"Such ein Spiel aus.":spieler(G.lead)[1]+" sucht aus …";
   if(G.ph===0)return ich?"Du bestimmst die Aufgabe.":"Gleich geht es los.";
+  if(G.k==="luege"&&G.ph===1)return ich?"Schreib deine Behauptung.":spieler(G.a)[1]+" überlegt …";
   if(G.k==="bombe")return G.cur===Me.id?"Schnell, sag ein Wort!":"Die Bombe tickt …";
+  if(G.k==="guss")return G.cur===Me.id?"Du bist dran: gedrückt halten.":spieler(G.cur)[1]+" spritzt …";
   if(G.k==="malen")return G.a===Me.id?"Du malst. "+G.got.length+" von "+G.w.length+" haben es erkannt.":G.got.length+" von "+G.w.length+" haben es erkannt.";
   if(G.lauf)return G.k==="pferd"?"Das Rennen läuft …":G.k==="roul"?"Das Rad dreht sich …":"Die Prüfung läuft …";
   return(ich?"Du bist dran. ":"")+G.got.length+" von "+G.w.length+(G.w.length===1?" ist fertig.":" sind fertig.")}
@@ -2734,7 +2747,7 @@ const quelle=k=>!FRAGE[k]?"karten":S.q&&S.q[k]||"ihr";
 const wert=k=>S.n&&S.n[k]!=null?S.n[k]:K[k].n;
 const maxw=k=>WETTE.includes(k)?20:10;
 function einst(o){const n={},q={};for(const k in K){if(o.n&&o.n[k]>=1&&o.n[k]<=maxw(k)&&K[k].n)n[k]=Math.round(o.n[k]);if(o.q&&["ihr","karten"].includes(o.q[k])&&FRAGE[k])q[k]=o.q[k]}
-  return{n,q,zeit:["kurz","normal","lang","ohne"].includes(o.zeit)?o.zeit:"normal",wahl:o.wahl==="zufall"?"zufall":"leiter",ki:o.ki!==false,st:[0,3,5,8].includes(o.st)?o.st:5,farbe:FARBEN[o.farbe]?o.farbe:"party"}}
+  return{n,q,zeit:["kurz","normal","lang","ohne"].includes(o.zeit)?o.zeit:"normal",wahl:o.wahl==="zufall"?"zufall":"leiter",frag:o.frag==="leiter"?"leiter":"alle",ki:o.ki!==false,st:[0,3,5,8].includes(o.st)?o.st:5,farbe:FARBEN[o.farbe]?o.farbe:"party"}}
 const satz=(k,t)=>{t=str(t,120).replace(/^[\s.…]+/,"");
   if(k==="wer")return"… "+t.replace(/^wer (von (euch|uns) )?würde eher[\s.…:]*/i,"").replace(/[?.!\s]+$/,"")+"?";
   if(k==="nie")return"… "+t.replace(/^ich habe? noch nie[\s.…:]*/i,"").replace(/[?.!\s]+$/,"")+".";return t};
@@ -2748,6 +2761,7 @@ function frei(c,t){ // eigene Aufgabe einsetzen
 function eigene(k){const o=(load("lr-eigen")||{})[k]||[];S.eb=S.eb||{};const f=o.filter(x=>!(S.eb[k]||[]).includes(x));if(!f.length)return"";const x=one(f);S.eb[k]=[...(S.eb[k]||[]),x];return x}
 function frageFertig(c){ // die Frage steht, jetzt sind alle dran
   const v=c.vt[c.fr];c.x=c.alt.x;c.h=c.alt.h;c.vt={};
+  if(c.k==="malen")c.x=nm(c.a)+" malt. Was ist das?";if(c.k==="raus")c.x=nm(c.a)+c.alt.x.slice(c.alt.l);
   if(v&&v.b==="bot"){const b=one(S.p.filter(p=>p.b!=null));if(b){c.a=b.id;c.wo=pull("bild");c.art=botBild(c.wo);c.dp=0;c.x=b.n+" malt. Was ist das?"}}
   else if(v&&v.x){if(c.k==="raus"&&P(v.b))c.a=v.b;frei(c,v.x);if(c.k!=="malen")c.vn=nm(c.fr)}
   c.ph=1;if(c.k==="regel")regelAn(c);push();const l=K[c.k].t+". "+c.x;speak(l);phase(l)}
@@ -2762,7 +2776,7 @@ function einstellungen(){ // Lobby: jedes Spiel einzeln
   const o=load("lr-eigen")||{},l=Object.entries(o).flatMap(([k,a])=>FRAGE[k]?a.map(x=>[k,x]):[]);$("ein").textContent=l.length?l.length+(l.length===1?" Karte":" Karten"):"noch keine";
   $("eil").replaceChildren(...l.map(([k,x])=>{const d=el("li"),b=el("button","×");b.setAttribute("aria-label","Karte löschen");b.onclick=()=>{const q=load("lr-eigen")||{};q[k]=(q[k]||[]).filter(y=>y!==x);save("lr-eigen",q);draw()};d.append(el("b",K[k].t+": "),el("span",x),b);return d}))}
 // ===== Wechselnder Spielleiter, Wetten, Roulette, Steuerprüfung, Farben und Show =====
-const VER=4,ICON={wer:"👉",nie:"🙈",raus:"🎤",autor:"✍️",luege:"🤥",blitz:"💭",schaetz:"📏",reflex:"⚡",ssp:"✂️",kamera:"📸",regel:"📜",bombe:"💣",malen:"🎨",stopp:"⏱️",pferd:"🐎",roul:"🎰",steuer:"🧾",wahl:"👑"};
+const VER=5,ICON={wer:"👉",nie:"🙈",raus:"🎤",autor:"✍️",luege:"🤥",blitz:"💭",schaetz:"📏",reflex:"⚡",ssp:"✂️",kamera:"📸",regel:"📜",bombe:"💣",malen:"🎨",stopp:"⏱️",pferd:"🐎",roul:"🎰",steuer:"🧾",wahl:"👑"};
 MINI.push("roul","steuer");
 K.pferd.n=10;K.pferd.h="Gewinnt dein Pferd, verteilst du deinen Einsatz. Verliert es, kassierst du ihn selbst.";
 K.roul={t:"Roulette",n:10,s:40,h:"Triffst du, verteilst du deinen Einsatz, bei einer genauen Zahl bis zum Fünffachen. Sonst kassierst du ihn selbst."};
@@ -2770,6 +2784,7 @@ K.steuer={t:"Steuerprüfung",n:3,s:0,h:"Wer am wenigsten hat, muss {n} nachlegen
 TONI.roul=["Faites vos jeux! Oder so ähnlich.","Rot, Schwarz oder Wahnsinn?"];
 TONI.steuer=["Guten Abend, Finanzamt. Die Deckel bitte.","Hier wurde offenbar zu wenig getrunken."];
 TONI.wahl=["{a} hat jetzt das Sagen.","Neuer Chef am Tisch: {a}.","{a}, such uns was Schönes aus."];
+TONI.wahlm=["Was spielen wir als Nächstes, {a}?","{a}, such uns was Schönes aus.","Wunschkonzert bei {a}.","Nächste Runde, {a}. Was darf’s sein?"];
 const WETTE=["pferd","roul"],DAUER={pferd:RENNEN,roul:9800,steuer:6000};
 const RAD=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],ROT=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
 const zfarbe=z=>!z?"#1c8a4c":ROT.includes(z)?"#d0263b":"#17171d",zname=z=>z+(!z?" Grün":ROT.includes(z)?" Rot":" Schwarz");
@@ -2777,13 +2792,20 @@ const FARBEN={party:["Party","#ffd23f","#a01655"],casino:["Casino","#f3c63f","#0
 
 // ---------- Spielleiter wechselt reihum ----------
 const leiter=()=>S.lead,laeuft=c=>c.ph===2&&!!DAUER[c.k];
+function reihum(alt){ // der nächste verbundene Mensch nach alt
+  const H=S.p.filter(p=>p.b==null).map(p=>p.id),da=humans(),j=H.indexOf(alt);
+  for(let k=1;k<=H.length;k++){const z=H[(j+k)%H.length];if(da.includes(z))return z}return Me.id}
 function leiterWeiter(){
-  if(S.gl==="ich"){S.lead=Me.id;return}
-  const H=S.p.filter(p=>p.b==null).map(p=>p.id),on1=humans(),j=H.indexOf(S.lead);
-  for(let k=1;k<=H.length;k++){const z=H[(j+k)%H.length];if(on1.includes(z)){S.lead=z;return}}S.lead=Me.id}
+  if(S.gl==="main"){if(!P(S.main))S.main=Me.id;S.lead=humans().includes(S.main)?S.main:Me.id;return} // fällt der Main-Spielleiter aus, springt das Gerät mit dem Raum ein
+  S.lead=reihum(S.lead)}
+const dran=()=>S.gl==="main"&&S.frag!=="leiter"?S.dr=reihum(S.dr):S.lead; // wer fragt, malt oder behauptet
 function leiterSetzen(i){const c=S.c,alt=S.lead;S.lead=i;if(!c)return;
   if(c.k==="wahl"){c.a=i;c.x=nm(i)+" sucht ein Spiel aus"}
-  if(c.ph===0&&c.fr===alt){c.fr=i;if(c.k==="malen"&&c.a===alt)c.a=i;if(c.k==="raus"&&c.a===i)c.a=alt;c.x=frText(c)}}
+  else if(c.fr===alt&&(S.gl!=="main"||S.frag==="leiter"))frager(i)}
+const abgebbar=c=>c.ph===0||c.k==="luege"&&c.ph===1&&c.vt[c.a]===undefined;
+function frager(i){const c=S.c;if(!abgebbar(c)||!P(i)||P(i).b!=null||!humans().includes(i))return; // Frage, Bild oder Behauptung an jemand anderen geben
+  if(c.k==="luege"){c.a=i;c.x=nm(i)+" erzählt etwas"}else{const alt=c.fr;c.fr=i;if(c.k==="malen")c.a=i;else if(c.k==="raus"&&c.a===i)c.a=alt;c.x=frText(c)}
+  if(S.gl==="main")S.dr=i;c.vt={}}
 const erlaubt=()=>Object.keys(K).filter(k=>!(S.off||[]).includes(k)&&(k!=="kamera"&&k!=="regel"||S.call&&humans().length>1));
 function zufall(){
   const g=x=>x!=="steuer"&&(x!=="kamera"&&x!=="regel"||S.call&&humans().length>1);
@@ -2797,11 +2819,11 @@ function deal(){
   if(S.st&&S.i&&S.i%S.st===0&&!(S.off||[]).includes("steuer")&&Math.max(...w)>Math.min(...w)){karte("steuer");return}
   if(S.wahl!=="leiter"){karte(zufall());return}
   const c=S.c={k:"wahl",a:S.lead,b:S.lead,ph:-1,vt:{},rev:[],res:"",hit:[],plus:{},q:"",say:null,h:"",x:nm(S.lead)+" sucht ein Spiel aus"};
-  c.mod=S.i===0?toni("start"):toni("wahl",{a:nm(S.lead)});push();speak(c.mod);phase(c.mod)}
+  c.mod=S.i===0?toni("start"):toni(S.gl==="main"?"wahlm":"wahl",{a:nm(S.lead)});push();speak(c.mod);phase(c.mod)}
 const frText=c=>nm(c.fr)+(c.k==="malen"?" sucht sich etwas zum Malen aus …":c.k==="regel"?" denkt sich eine Regel aus …":c.k==="raus"?" darf jemanden ausfragen …":c.k==="bombe"?" stellt die Bombe scharf …":" überlegt sich etwas …");
 function karte(k){
-  S.last=k;const H=humans(),bots=here().filter(i=>P(i).b!=null),L=S.lead,rest=here().filter(i=>i!==L);
-  let a=L;if(k==="ssp")a=one(H);else if(k==="raus")a=one(rest)||L;else if((k==="luege"||k==="malen")&&bots.length&&Math.random()<(H.length<2?.5:.15))a=one(bots);
+  S.last=k;const H=humans(),bots=here().filter(i=>P(i).b!=null),bot=(k==="luege"||k==="malen")&&bots.length&&Math.random()<(H.length<2?.5:.15),L=!bot&&(FRAGE[k]&&quelle(k)==="ihr"||k==="luege"||k==="malen")?dran():S.lead,rest=here().filter(i=>i!==L);
+  let a=L;if(k==="ssp")a=one(H);else if(k==="raus")a=one(rest)||L;else if(bot)a=one(bots);
   const b=one(here().filter(i=>i!==a))||a,q=C[k]&&k!=="malen"?pull(k):null;
   const put=s=>s.replace(/\{([abn])\}/g,(m,x)=>x==="a"?nm(a):x==="b"?nm(b):amt(wert(k),S.u));
   const c=S.c={k,a,b,ph:1,vt:{},rev:[],res:"",hit:[],plus:{},q:"",say:null,h:put(K[k].h),
@@ -2809,7 +2831,7 @@ function karte(k){
     bot:k==="raus"||k==="autor"||k==="blitz"?q[1]:k==="bombe"?q[2]:null,sol:k==="schaetz"?q[1]:null,unit:k==="schaetz"?q[2]:""};
   miniDeal(c);
   if(FRAGE[k]&&!(k==="malen"&&P(c.a).b!=null)){
-    if(quelle(k)==="ihr"){c.fr=L;c.ph=0;c.vs=vorschlaege(k);c.alt={x:c.x,h:c.h};c.x=frText(c);c.h=FRAGE[k][0]}
+    if(quelle(k)==="ihr"){c.fr=L;c.ph=0;c.vs=vorschlaege(k);c.alt={x:c.x,h:c.h,l:nm(c.a).length};c.x=frText(c);c.h=FRAGE[k][0]}
     else{const e=eigene(k);if(e)frei(c,e)}}
   c.mod=c.ph===0?toni("frage",{a:nm(c.fr)}):S.i===0&&S.wahl!=="leiter"?toni("start"):toni(k,{a:nm(c.a),b:nm(b)});
   if(k==="regel"&&c.ph)regelAn(c);
@@ -2826,6 +2848,7 @@ function ausfuehren(id,b){
   const c=S.c;if(b.r!==turnKey()){push();return}
   if(b.a==="next"){hush();if(laeuft(c))return;if(c.ph<3&&need().length)solve();else deal();return}
   if(b.a==="weg"&&c.k==="bombe"&&c.ph===1&&b.z===c.c0+c.n)geben(b.i);
+  if(b.a==="fr")frager(b.i);
   if(b.a==="hit"&&P(b.i))hit(b.i,1);
   if(b.a==="pause"&&auto()){S.paused=!S.paused;if(S.paused){hush();stopTimers()}else if(c.ph===3)next();else{phase();check()}}
   if(b.a==="undo"){const l=S.log.pop();if(l&&P(l.p)){P(l.p).s-=l.n;if(l.i===S.i&&c.plus[l.p]){c.plus[l.p]-=l.n;if(c.plus[l.p]<=0){delete c.plus[l.p];c.hit=c.hit.filter(x=>x!==l.p)}}}}
@@ -2929,7 +2952,41 @@ function podest(){
   const m=r[r.length-1],T=[["🍻","Zapfhahn des Abends",r[0][1]]];if(r[0][2]>m[2])T.push(["🧾","Steuerflüchtling",m[1]]);if(r.length>3&&r[1][2]>0)T.push(["🥨","Immer dicht dran",r[1][1]]);
   $("titel").replaceChildren(...T.map(([i,a,b])=>{const l=el("li");l.append(el("i",i),el("span",a),el("b",b));return l}))}
 function farbeAn(f){f=FARBEN[f]?f:"party";if(document.documentElement.dataset.farbe===f)return;document.documentElement.dataset.farbe=f;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=f==="party"?"#24105e":FARBEN[f][2]}
-function leiterZeile(){const h=!!S,L=G.lead===Me.id,p=spieler(G.lead);$("leit").replaceChildren(el("i","👑"),L?"Du leitest":p[1]+" leitet");$("leit").classList.toggle("ich",L);$("nehm").hidden=!h||L;$("stop").hidden=!h;for(const i of["next","undo"])$(i).hidden=!L;$("pause").hidden=!L||!G.auto;$("ctl").hidden=!h&&!L;document.body.classList.toggle("fertig",L&&G.ph===3);$("bild").classList.toggle("kl",G.ph>2)}
+function leiterZeile(){const h=!!S,L=G.lead===Me.id,p=spieler(G.lead);$("leit").replaceChildren(el("i","👑"),L?"Du leitest":p[1]+" leitet");$("leit").classList.toggle("ich",L);$("nehm").hidden=!h||L||G.gl==="main";const ms=$("mains"),H=G.p.filter(p=>p[4]<0),mj=JSON.stringify([H.map(p=>[p[0],p[1]]),G.main]);$("mainl").hidden=!h||G.gl!=="main"||H.length<2;if(ms.j!==mj){ms.j=mj;ms.replaceChildren(...H.map(p=>new Option(p[1],p[0])));ms.value=G.main}$("stop").hidden=!h;for(const i of["next","undo"])$(i).hidden=!L;$("pause").hidden=!L||!G.auto;$("ctl").hidden=!h&&!L;document.body.classList.toggle("fertig",L&&G.ph===3);$("bild").classList.toggle("kl",G.ph>2)}
+
+// ---------- Zuckerguss: reihum auf den Keks, wer ihn überlaufen lässt, trinkt und isst ihn ----------
+delete K.reflex;
+K.guss={t:"Zuckerguss",n:3,s:0,h:"Reihum kommt Zuckerguss auf den Keks. Halt gedrückt, so lange du dich traust. Wer ihn überlaufen lässt, trinkt {n} und isst den Keks."};
+ICON.guss="🍪";MINI.push("guss");
+TONI.guss=["Ruhige Hand, bitte.","Wer zu gierig ist, isst den Keks.","Ein Keks, viele Hände, ein Verlierer."];
+function gussStart(c){const v=here();c.kr=S.p.map(p=>p.id);c.cur=one(v);c.fill=0;c.cap=80+rnd(130);c.n=0;c.lo=[];c.voll="";c.x="Wie viel verträgt der Keks?"}
+function gussNaechster(){const c=S.c,h=here(),r=c.kr.filter(i=>P(i)),j=r.indexOf(c.cur);for(let k=1;k<=r.length;k++){const z=r[(j+k)%r.length];if(h.includes(z))return z}return c.cur}
+function gussAdd(id,m){const c=S.c;if(S.v!=="play"||c.k!=="guss"||c.ph!==1||id!==c.cur)return;clearTimeout(T.gz);
+  c.fill+=m;c.n++;c.lo=[...c.lo,[id,m]].slice(-4);
+  if(c.fill>=c.cap){c.voll=id;solve();return}
+  c.cur=gussNaechster();push();gussZug()}
+function gussZug(read=0){const c=S.c;if(c.k!=="guss"||c.ph!==1||S.paused)return;const p=P(c.cur),n=c.n;
+  if(!p||!here().includes(c.cur)){c.cur=gussNaechster();push()}
+  const q=P(c.cur);if(!q)return;
+  if(q.b!=null)later("gz",()=>{if(S.c===c&&c.n===n)gussAdd(c.cur,c.fill>120?3+rnd(8):c.fill>60?4+rnd(14):6+rnd(20))},read*.5+1400+Math.random()*2600);
+  else if(S.zeit!=="ohne")later("gz",()=>{if(S.c===c&&c.n===n&&c.ph===1)gussAdd(c.cur,3)},Math.round(25000*({kurz:.6,lang:1.8}[S.zeit]||1))+read)}
+function gussSolve(c){if(!c.voll)return{L:[],pre:"Der Keks hat gehalten. "};return{L:[c.voll],pre:"Übergelaufen! "+nm(c.voll)+" hat zu viel draufgemacht und isst den Keks. ",cost:wert("guss")}}
+const KEKS=r=>{let d="";for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,q=r*(1+.06*Math.sin(a*5+1)+.04*Math.sin(a*9));d+=(i?"L":"M")+(150+q*Math.cos(a)).toFixed(1)+" "+(112+q*Math.sin(a)*.62).toFixed(1)}return d+"Z"};
+function gussMal(f,voll){const g=bild.gu;if(!g)return;const r=voll?118:18+Math.min(1,f/210)*86;g.setAttribute("d",KEKS(r));bild.tr.style.display=voll?"":"none";bild.ri.style.display=voll?"":"none"}
+function gussBuehne(box){const d=el("div",null,"keks");
+  d.innerHTML='<svg viewBox="0 0 300 230" role="img" aria-label="Keks mit Zuckerguss"><ellipse cx="150" cy="128" rx="128" ry="80" fill="#00000030"/><ellipse cx="150" cy="118" rx="122" ry="78" fill="#a8652a"/><ellipse cx="150" cy="112" rx="118" ry="74" fill="#d99a52"/><g fill="#5a3413"><circle cx="90" cy="90" r="7"/><circle cx="200" cy="80" r="6"/><circle cx="215" cy="140" r="7"/><circle cx="110" cy="150" r="6"/><circle cx="160" cy="60" r="5"/><circle cx="70" cy="125" r="5"/></g><path id="riss" d="M150 40L140 80L160 105L138 140L152 186" fill="none" stroke="#5a3413" stroke-width="4" style="display:none"/><path id="guss" fill="#fff6fb" stroke="#f3b6d3" stroke-width="3"/><g id="tropf" fill="#fff6fb" stroke="#f3b6d3" stroke-width="3" style="display:none"><path d="M40 120q-4 40 6 52q10-12 4-52z"/><path d="M110 180q-2 30 7 38q9-8 5-38z"/><path d="M200 178q-3 34 7 44q10-10 5-44z"/><path d="M262 118q-3 36 6 46q9-10 4-46z"/></g><g fill="#ff7eb6"><circle cx="138" cy="104" r="3"/><circle cx="162" cy="116" r="3"/><circle cx="150" cy="96" r="2.5"/></g></svg>';
+  const h=el("p");h.id="halter";const l=el("div");l.id="feed";box.append(d,h,l);bild.gu=$("guss");bild.tr=$("tropf");bild.ri=$("riss");gussMal(G.fill,!!G.voll);
+  if(G.ph===3&&G.voll){if(!document.hidden)bumm();try{navigator.vibrate&&navigator.vibrate(G.voll===Me.id?500:80)}catch(e){}}}
+function gussZeig(){if(!bild.gu)return;const p=spieler(G.cur),ich=G.cur===Me.id;gussMal(G.fill+(bild.vor||0),!!G.voll);
+  $("halter").replaceChildren(face(p[4],p[1]),el("b",G.ph===3?G.voll?spieler(G.voll)[1]+" isst den Keks!":"Der Keks hält.":ich?"Du bist dran!":p[1]+" ist dran"));
+  if(G.ph<3&&ich&&bild.n!==G.n){try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}blip(880,.12)}bild.n=G.n;
+  $("feed").replaceChildren(...(G.lo||[]).map(([i,x])=>{const q=spieler(i),d=el("span");d.append(face(q[4],q[1]),"+"+x);return d}))}
+function gussInput(pk,box,neu){const ich=G.cur===Me.id;if(!neu(pk+"g"+G.n+(ich?"i":""),"gussin")||!ich)return;
+  const b=el("button","Gedrückt halten","pad guss"),h=el("p","Loslassen, bevor er überläuft. Jeder muss etwas draufmachen.","klein");b.id="spritz";box.append(b,h);let t0=0,iv=0,fertig=false;
+  const los=()=>{if(!t0||fertig)return;fertig=true;clearInterval(iv);const ms=performance.now()-t0;b.disabled=true;b.textContent="Abgeschickt";send({n:G.n,ms:Math.round(ms)})};
+  b.onpointerdown=e=>{e.preventDefault();if(t0||fertig)return;try{b.setPointerCapture(e.pointerId)}catch(x){}t0=performance.now();b.classList.add("w");b.textContent="Spritzt …";
+    iv=setInterval(()=>{const ms=performance.now()-t0;bild.vor=Math.max(3,Math.min(40,Math.round(ms/75)));gussMal(G.fill+bild.vor,false);if(bild.vor%3===0)blip(300+bild.vor*12,.02);if(ms>=3000)los()},50)};
+  b.onpointerup=b.onpointercancel=los;b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();b.onpointerdown(e)}};b.onkeyup=e=>{if(e.key===" "||e.key==="Enter")los()}}
 
 // ===== Netz: kleiner MQTT-Client über WebSocket, vier Vermittler gleichzeitig, einer reicht, Inhalte verschlüsselt =====
 const BROKER=window.LR_BROKER||["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://mqtt.eclipseprojects.io/mqtt","wss://test.mosquitto.org:8081/mqtt"];
@@ -3001,7 +3058,7 @@ function uniq(n){n=str(n,14)||"Gast";let x=n,i=2;while(S.p.some(p=>p.n.toLowerCa
 const auto=()=>S.gl==="toni",hostKey=()=>"lr-host-"+(S.code||"solo");
 function openRoom(solo){
   const o=load("lr-set")||{};
-  S={v:"lobby",g:rid(),e:Date.now(),code:"",p:[],u:o.u==="Punkt"?"Punkt":"Schluck",len:o.len>=3&&o.len<=100?Math.round(o.len):20,...einst(o),call:o.call!==false,off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:["reihum","toni","ich"].includes(o.gl)?o.gl:"reihum",ver:VER,out:[],ai:null};
+  S={v:"lobby",g:rid(),e:Date.now(),code:"",p:[],u:o.u==="Punkt"?"Punkt":"Schluck",len:o.len>=3&&o.len<=100?Math.round(o.len):20,...einst(o),call:o.call!==false,off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],gl:o.ver===VER&&["main","reihum","toni"].includes(o.gl)?o.gl:"main",main:Me.id,ver:VER,out:[],ai:null};
   S.p.push({id:Me.id,n:uniq(Me.nm),s:0});
   if(solo){S.call=false;mix([0,1,2,3]).slice(0,3).forEach(addBot);voice=auto();claim();if(S.ki)freeCards();begin();return}
   for(let i=0;i<6;i++)S.code+=ABC[crypto.getRandomValues(new Uint8Array(1))[0]&31];
@@ -3012,7 +3069,7 @@ function stopTimers(){for(const k in T)clearTimeout(T[k])}
 const toni=(k,m={})=>one(TONI[k]).replace(/\{([abx])\}/g,(q,x)=>m[x]||"");
 function begin(){
   stopTimers();Object.assign(S,{v:"play",g:rid(),i:-1,bag:[],pool:load("lr-pool")||{},turn:[],log:[],rules:[],last:"",paused:false});S.p.forEach(p=>p.s=0);
-  save("lr-set",{u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],...einst(S)});if(S.ki)geminiKey?aiCards():freeCards();S.lead=null;S.ack={};deal()}
+  save("lr-set",{u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],...einst(S),ver:VER});S.dr=S.main;if(S.ki)geminiKey?aiCards():freeCards();S.lead=null;S.ack={};deal()}
 function pull(k){
   S.pool[k]=(S.pool[k]||[]).filter(i=>i<C[k].length);
   if(!S.pool[k]||!S.pool[k].length)S.pool[k]=mix(C[k].map((_,i)=>i));const x=C[k][S.pool[k].pop()];save("lr-pool",S.pool);return x}
@@ -3031,7 +3088,7 @@ function need(){ // wer muss gerade etwas tun
   if(c.k==="luege")return c.ph===1?h.filter(i=>i===c.a):h.filter(i=>i!==c.a);
   if(c.k==="ssp")return h.filter(i=>i===c.a||i===c.b);
   if(c.k==="kamera")return humans();
-  if(c.k==="bombe")return h.filter(i=>i===c.cur);
+  if(c.k==="bombe"||c.k==="guss")return h.filter(i=>i===c.cur);
   if(c.k==="malen")return h.filter(i=>i!==c.a);
   return h}
 function ask(){ // welche Eingabe die Handys zeigen
@@ -3046,7 +3103,7 @@ function ask(){ // welche Eingabe die Handys zeigen
   if(c.k==="luege")return c.ph===2?{t:"pick",o:[["w","Stimmt"],["l","Gelogen"]]}:{t:"text",ph:"Deine Behauptung",b:[["w","Das ist wahr"],["l","Das ist gelogen"]]};
   if(c.k==="ssp")return{t:"pick",o:[["s","Schere"],["t","Stein"],["p","Papier"]]};
   if(c.k==="kamera")return{t:"pick",o:[["da","Hab’s!"]]};
-  if(c.k==="bombe"||c.k==="malen"||c.k==="stopp")return{t:c.k};
+  if(c.k==="bombe"||c.k==="malen"||c.k==="stopp"||c.k==="guss")return{t:c.k};
   if(c.k==="reflex")return{t:"reflex"};
   if(c.k==="schaetz")return{t:"num",ph:c.unit==="J"?"Jahr":"Anzahl "+c.unit,b:[["","Schätzen"]]};
   if(c.k==="raus")return{t:"text",ph:"Deine Antwort",b:[["","Antworten"]],no:"Ich kassiere"};
@@ -3054,7 +3111,7 @@ function ask(){ // welche Eingabe die Handys zeigen
 const turnKey=()=>S.g+":"+S.i+":"+S.c.ph;
 function vote(id,r,v){
   if(!S||S.v!=="play"||r!==turnKey()||S.c.ph===3||!need().includes(id)||S.c.vt[id]!==undefined&&!["pick","wette"].includes(ask().t))return;
-  if(S.c.ph&&(S.c.k==="bombe"||S.c.k==="malen"))return miniVote(id,v);
+  if(S.c.ph&&(S.c.k==="bombe"||S.c.k==="malen"||S.c.k==="guss"))return miniVote(id,v);
   const q=ask();let x;
   if(q.t==="wahl"){if(v!==""&&!erlaubt().includes(v))return;x=v}
   else if(q.t==="gib"){x=gibOk(id,v);if(!x)return}
@@ -3153,19 +3210,20 @@ async function aiLine(){const c=S.c,key=S.g+S.i,back=c.mod;c.mod="…";let x="";
 
 // ---------- Senden und Empfangen ----------
 function view(){
-  const g={v:S.v,g:S.g,e:S.e,auto:auto(),u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],...einst(S),ver:VER,lead:S.lead,ack:(S.ack||{})[S.lead]||0,ai:!!S.ki&&!!geminiKey,h:Me.id,code:S.code,p:S.p.map(p=>[p.id,p.n,p.s,on(p)?1:0,p.b==null?-1:p.b]),mod:S.v==="end"?S.mod:""};
-  if(S.v==="play"){const c=S.c,w=need();Object.assign(g,{i:S.i,k:c.k,ph:c.ph,x:c.x,how:c.h,q:c.q,a:c.a,ask:ask(),w,got:w.filter(i=>c.vt[i]!==undefined),res:c.res,rev:c.rev,hit:c.hit,plus:c.plus,vn:c.vn||"",lauf:laeuft(c),mod:c.mod,say:c.say,pz:S.paused,s:(auto()||c.k==="malen")&&c.ph<3?limit():0,...miniView(c),rules:S.rules.filter(r=>r.from<S.i).map(r=>r.x+(r.to>S.i?" (noch "+(r.to-S.i+1)+" Deckel)":" (letzter Deckel)"))})}
+  const g={v:S.v,g:S.g,e:S.e,auto:auto(),u:S.u,len:S.len,call:S.call,gl:S.gl,off:S.off||[],...einst(S),ver:VER,lead:S.lead,main:S.main,ack:(S.ack||{})[S.lead]||0,ai:!!S.ki&&!!geminiKey,h:Me.id,code:S.code,p:S.p.map(p=>[p.id,p.n,p.s,on(p)?1:0,p.b==null?-1:p.b]),mod:S.v==="end"?S.mod:""};
+  if(S.v==="play"){const c=S.c,w=need();Object.assign(g,{i:S.i,k:c.k,ph:c.ph,x:c.x,how:c.h,q:c.q,a:c.a,ask:ask(),w,got:w.filter(i=>c.vt[i]!==undefined),res:c.res,rev:c.rev,hit:c.hit,plus:c.plus,vn:c.vn||"",lauf:laeuft(c),ab:abgebbar(c),mod:c.mod,say:c.say,pz:S.paused,s:(auto()||c.k==="malen")&&c.ph<3?limit():0,...miniView(c),rules:S.rules.filter(r=>r.from<S.i).map(r=>r.x+(r.to>S.i?" (noch "+(r.to-S.i+1)+" Deckel)":" (letzter Deckel)"))})}
   return g}
 function push(){if(!S)return;G=view();const j=JSON.stringify(G);if(j!==lastJ){lastJ=j;save(hostKey(),{at:Date.now(),Me,S});save("lr-last",{at:Date.now(),k:S.code||"solo"});net&&net.send({G})}draw()}
 const tell=()=>{if(net&&!S&&wantIn)net.send({id:Me.id,nm:Me.nm,r:mine.r,v:mine.v,hi:G?0:1,...(cmd?{c:cmd}:{})})};
 function onMsg(m){
+  wach();
   if(S){ // Nachricht eines Mitspielers
     if(m.take){if(m.take>S.e)stepDown();return}
     const id=str(m.id,12);if(!id||id===Me.id||id.startsWith("bot")||S.out.includes(id))return;
     const old=P(id);if(old&&m.z<=(old.z||0))return;
     if(m.bye){if(old){delete seenAt[id];if(S.v==="lobby")S.p=S.p.filter(p=>p.id!==id);check();push()}return}
     seenAt[id]=Date.now();
-    if(!old){if(S.p.length>=12)return;S.p.push({id,n:uniq(m.nm),s:0,z:m.z});blip(520)}else old.z=m.z;
+    if(!old){if(S.p.length>=12){if(net)net.send({G:G||view()});return}S.p.push({id,n:uniq(m.nm),s:0,z:m.z});blip(520)}else old.z=m.z;
     if(m.dr)zeichnung(id,m.dr);if(vote(id,m.r,m.v))check();if(m.c)ausfuehren(id,m.c);push();if(m.hi&&net)net.send({G});return}
   if(!m.G||typeof m.G!=="object"||!Array.isArray(m.G.p))return;
   const e=+m.G.e||0;if(e<era||e===era&&m.z<=lastZ)return; // alte oder abgelöste Spielleiter ignorieren
@@ -3179,7 +3237,7 @@ function stepDown(){ // jemand anderes leitet inzwischen
   stopTimers();hush();save(hostKey(),null);save("lr-g-"+code,{id:Me.id});S=null;G=null;lastJ="";era=0;lastZ=0;wantIn=true;joinAt=Date.now();mine={r:"",v:null};wire();note("Jemand anderes leitet die Runde jetzt. Du spielst normal weiter.");setTimeout(()=>note(""),6000);draw()}
 function takeOver(){
   const o=G,play=o.v==="play";
-  S={v:o.v,g:rid(),e:Math.max(Date.now(),era+1),took:true,code,p:o.p.map(([id,n,s,,b])=>b>=0&&BOTS[b]?{id,n:str(n,14),s:+s||0,b}:{id,n:str(n,14),s:+s||0}),u:o.u==="Punkt"?"Punkt":"Schluck",len:+o.len||20,call:!!o.call,...einst(o),off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],ver:VER,ack:{},gl:["reihum","toni"].includes(o.gl)?o.gl:"reihum",out:[],ai:null,mod:"",i:(+o.i||0)-1,bag:[],pool:load("lr-pool")||{},turn:[],log:[],rules:[],last:"",paused:false};
+  S={v:o.v,g:rid(),e:Math.max(Date.now(),era+1),took:true,code,p:o.p.map(([id,n,s,,b])=>b>=0&&BOTS[b]?{id,n:str(n,14),s:+s||0,b}:{id,n:str(n,14),s:+s||0}),u:o.u==="Punkt"?"Punkt":"Schluck",len:+o.len||20,call:!!o.call,...einst(o),off:Array.isArray(o.off)?o.off.filter(k=>K[k]):[],ver:VER,ack:{},gl:["reihum","toni"].includes(o.gl)?o.gl:"main",main:o.main===o.h||!o.p.some(p=>p[0]===o.main)?Me.id:o.main,out:[],ai:null,mod:"",i:(+o.i||0)-1,bag:[],pool:load("lr-pool")||{},turn:[],log:[],rules:[],last:"",paused:false};
   wantIn=false;gone=false;lastJ="";voice=auto();S.p.forEach(p=>{if(p.id!==o.h)seenAt[p.id]=Date.now()});claim();
   if(play){if(S.ki)freeCards();deal()}else push();wire()}
 // Nur ein Tab darf gleichzeitig spielen, der neueste gewinnt
@@ -3194,9 +3252,13 @@ async function wire(){
   try{const n=await connect(code,!!S,m=>{if(my===wire.n)onMsg(m)},u=>{if(my!==wire.n)return;netNote();if(u&&/Verbindung/.test($("note").textContent))note("");if(S){lastJ="";push()}else tell()});if(my!==wire.n){n.close();return}net=n;if(n.up())S?push():tell()}
   catch(e){if(my!==wire.n)return;clearTimeout(wire.t);note("Dieser Browser kann hier keine Verbindung aufbauen. Mit Bots kannst du spielen, für Freunde brauchst du den https-Link.")}
   netNote()}
+let puls=Date.now(); // Handy war gesperrt oder in einer anderen App: danach nicht alle anderen für weg halten
+function wach(){const n=Date.now();if(n-puls>6500)for(const k in seenAt)if(puls-seenAt[k]<14000)seenAt[k]=n;puls=n}
 setInterval(()=>{ // Lebenszeichen, damit niemand verloren geht
+  wach();
   if(S&&S.code){if(net){net.send({G:G||view()});if(S.took)net.toHosts({take:S.e})}push();check()}
-  if(S){if(S.v==="play"&&S.c.k==="bombe"&&S.c.ph===1&&!S.paused&&!here().includes(S.c.cur)){geben();push()}if(S.v==="play"&&S.lead&&!here().includes(S.lead)){const a=S.lead;leiterWeiter();const n=S.lead;S.lead=a;leiterSetzen(n);push()}} // Bombe nie bei jemandem ohne Verbindung lassen
+  if(S){if(S.v==="play"&&S.c.k==="bombe"&&S.c.ph===1&&!S.paused&&!here().includes(S.c.cur)){geben();push()}if(S.v==="play"&&S.c.k==="guss"&&S.c.ph===1&&!S.paused&&!here().includes(S.c.cur))gussZug();if(S.v==="play"&&S.lead&&!here().includes(S.lead)){const a=S.lead;leiterWeiter();const n=S.lead;S.lead=a;leiterSetzen(n);push()}
+    if(S.v==="play"&&abgebbar(S.c)&&!here().includes(S.c.ph===0?S.c.fr:S.c.a)&&P(S.c.ph===0?S.c.fr:S.c.a)?.b==null){frager(reihum(S.c.ph===0?S.c.fr:S.c.a));push()}} // Bombe nie bei jemandem ohne Verbindung lassen
   else if(wantIn){tell();if(bild.art&&bild.art.length){bild.neu=true;kunstSenden()}if(!G)draw();const g=G&&Date.now()-(seenAt.h||0)>12000;if(g||g!==gone){gone=g;draw()}}},3500);
 function enter(){Me.nm=str($("me").value,14);if(!Me.nm){$("me").focus();note("Trag zuerst deinen Namen ein.");return false}save("lr-name",Me.nm);note("");return true}
 function join(c){
@@ -3222,7 +3284,7 @@ const note=x=>{$("note").textContent=x};
 function netNote(){const u=net&&net.up();$("dot").className=u?"ok":"";$("dot").hidden=!code;$("dott").textContent=!code||u?"":"Verbinde …";if(net&&S){const[a,b]=net.count();$("srv").textContent=u?a+" von "+b+" Servern erreichbar, einer reicht. Lass diese Seite während des Spiels offen.":""}}
 const local=!/^https?:$/.test(location.protocol)||location.protocol==="blob:"||location.origin==="null";
 const url=()=>location.href.split("#")[0]+"#"+code;
-let whoJ="",shown="",inKey="",tick=0,rfx=0,qrFor="",dealt="";
+let dranKey="",whoJ="",shown="",inKey="",tick=0,rfx=0,qrFor="",dealt="";
 function draw(){
   const v=S||(wantIn&&G)?G.v:wantIn?"join":"home";
   if(document.body.dataset.v!==v){document.body.dataset.v=v;scrollTo(0,0)}if(v!=="play")document.body.classList.remove("fertig");$("dot").hidden=!code;for(const s of["home","join","lobby","play","end"])$(s).hidden=s!==v;$("top").hidden=v==="home";
@@ -3241,15 +3303,16 @@ function lobby(){
   $("ainote").hidden=!G.ai;$("cnt").textContent=G.p.length<3?"Noch "+(3-G.p.length)+(G.p.length===2?" Person oder Bot":" Leute oder Bots")+", dann kann es losgehen.":"";
   if(!h)return;
   $("bots").replaceChildren(...BOTS.slice(0,4).map((b,i)=>{const inn=S.p.some(p=>p.b===i),x=el("button");x.append(face(i,b.n),el("span",b.n));x.setAttribute("aria-pressed",String(inn));x.disabled=!inn&&S.p.length>=12;x.onclick=()=>{if(inn)S.p=S.p.filter(p=>p.b!==i);else addBot(i);push()};return x}));
-  for(const g of["gl","unit","len","call","zeit","wahla","ki","st"])for(const b of $(g).children)b.setAttribute("aria-pressed",String(b.dataset.v===String({gl:S.gl,unit:S.u,len:S.len,call:S.call,zeit:S.zeit,wahla:S.wahl,ki:S.ki,st:S.st}[g])));
+  for(const g of["gl","unit","len","call","zeit","wahla","ki","st","frag"])for(const b of $(g).children)b.setAttribute("aria-pressed",String(b.dataset.v===String({gl:S.gl,unit:S.u,len:S.len,call:S.call,zeit:S.zeit,wahla:S.wahl,ki:S.ki,st:S.st,frag:S.frag}[g])));
   einstellungen();
+  if(!P(S.main))S.main=Me.id;const M=S.p.filter(p=>p.b==null);$("mainw").hidden=S.gl!=="main";$("fragb").hidden=S.gl!=="main";$("mainw").replaceChildren(...M.map(p=>{const x=el("button");x.append(face(-1,p.n),el("span",p.n+(p.id===Me.id?" (du)":"")));x.setAttribute("aria-pressed",String(S.main===p.id));x.onclick=()=>{S.main=p.id;push()};return x}));
   $("aibox").hidden=$("thbox").hidden=!S.ki;$("farb").replaceChildren(...Object.entries(FARBEN).map(([k,[n,a,b]])=>{const x=el("button",n);x.style.setProperty("--a",a);x.style.setProperty("--b",b);x.setAttribute("aria-pressed",String((S.farbe||"party")===k));x.onclick=()=>{S.farbe=k;save("lr-set",{...(load("lr-set")||{}),farbe:k});push()};return x}));$("go").disabled=S.p.length<3}
 function play(){
   const key=G.g+":"+G.i,pk=key+":"+G.ph,h=!!S;
   $("no").textContent="Deckel "+(G.i+1)+" von "+G.len;$("beer").style.height=(G.i+1)/G.len*100+"%";
   const dk=key+(G.ph===-1?"w":"");if(dealt!==dk){dealt=dk;blip(330);$("card").classList.remove("in");void $("card").offsetWidth;$("card").classList.add("in");scrollTo({top:0,behavior:"smooth"})}
   $("host").hidden=!G.mod;$("mod").textContent=G.mod||"";
-  $("icon").textContent=ICON[G.k]||"🎲";$("kind").textContent=K[G.k]?K[G.k].t:"Neue Runde";$("txt").textContent=(G.k==="wer"||G.k==="nie"?"":"")+G.x;$("how").textContent=G.how;$("how").hidden=G.ph===3&&!!G.res;
+  $("icon").textContent=ICON[G.k]||"🎲";$("kind").textContent=K[G.k]?K[G.k].t:"Neue Runde";const ich=G.w.includes(Me.id)&&(G.ph===0||G.k==="luege"&&G.ph===1);$("txt").textContent=ich?"Du bist dran! "+({malen:"Such dir etwas zum Malen aus.",raus:"Frag jemanden aus.",regel:"Erfinde eine Regel.",bombe:"Stell die Aufgabe.",kamera:"Was sollen alle holen?",luege:"Wahrheit oder Lüge?",autor:"Gib ein Thema vor.",blitz:"Gib ein Thema vor."}[G.k]||"Stell eine Frage."):G.x;if(ich&&dranKey!==pk+G.a+G.x){dranKey=pk+G.a+G.x;jingle([660,880],120);try{navigator.vibrate&&navigator.vibrate([60,50,60])}catch(e){}}$("how").textContent=G.how;$("how").hidden=G.ph===3&&!!G.res;
   $("kc").hidden=!G.vn;$("kc").textContent=({regel:"Regel von ",bombe:"Aufgabe von ",kamera:"Auftrag von ",blitz:"Thema von ",autor:"Thema von "}[G.k]||"Frage von ")+G.vn;$("quote").hidden=!G.q;$("quote").textContent=G.q?"„"+G.q+"“":"";$("res").textContent=G.res;$("res").hidden=!G.res;
   $("rev").replaceChildren(...(G.ph===3?G.rev:[]).map(([i,x])=>{const p=G.p.find(p=>p[0]===i)||["","?",0,0,-1],l=el("li",null,G.hit.includes(i)?"bad":"");l.append(face(p[4],p[1]),el("b",p[1]),el("span",x));if(G.k==="wer")l.style.setProperty("--w",parseInt(x)/Math.max(...G.rev.map(y=>parseInt(y[1])))*100+"%");l.classList.toggle("stimm",G.k==="wer");return l}));
   const sp=G.say&&G.p.find(p=>p[0]===G.say[0]);$("say").hidden=!sp;if(sp)$("say").replaceChildren(face(sp[4],sp[1]),el("span",sp[1]+": "+G.say[1]));
@@ -3259,13 +3322,13 @@ function play(){
   buehne();input(pk);treffer(pk);leiterZeile();
   const open=G.ph<3&&G.w.length>0;
   $("wait").textContent=G.pz?"Pause.":open||G.lauf?warte():G.auto?"Gleich geht es weiter.":G.lead===Me.id?"Du bestimmst, wann es weitergeht.":spieler(G.lead)[1]+" macht gleich weiter.";
-  const L=G.lead===Me.id,wj=JSON.stringify([G.p,G.hit,open&&G.got,L,G.lead,G.cur,G.ph]),mx=Math.max(1,...G.p.map(p=>p[2]));if(wj!==whoJ){whoJ=wj;$("who").replaceChildren(...G.p.map(([id,n,s,o,b])=>{const x=el(L?"button":"div",null,"pl"+(G.hit.includes(id)?" hit":"")+(o?"":" off"));const t=el("span",n,"nm");x.style.setProperty("--f",s/mx*100+"%");x.append(face(b,n),t,el("b",s));if(id===G.lead)x.append(el("u","👑"));if(open&&G.got.includes(id))x.append(el("i","✓"));if(L){const bo=G.k==="bombe"&&G.ph===1;x.setAttribute("aria-label",n+", "+amt(s,G.u)+(bo?". Antippen gibt die Bombe hierher":". Antippen gibt 1 dazu"));x.onclick=()=>{if(bo)befehl("weg",{i:id,z:G.n});else befehl("hit",{i:id})}}if(G.k==="bombe"&&G.ph===1&&G.cur===id)x.classList.add("hit");return x}))}
-  $("tip").textContent=L&&G.k==="bombe"&&G.ph===1?"Name antippen gibt die Bombe direkt an diese Person.":L?"Name antippen gibt "+amt(1,G.u)+" extra, zum Beispiel bei Regelbruch.":"";
+  const L=G.lead===Me.id,wj=JSON.stringify([G.p,G.hit,open&&G.got,L,G.lead,G.cur,G.ph,G.ab,G.n]),mx=Math.max(1,...G.p.map(p=>p[2]));if(wj!==whoJ){whoJ=wj;$("who").replaceChildren(...G.p.map(([id,n,s,o,b])=>{const x=el(L?"button":"div",null,"pl"+(G.hit.includes(id)?" hit":"")+(o?"":" off"));const t=el("span",n,"nm");x.style.setProperty("--f",s/mx*100+"%");x.append(face(b,n),t,el("b",s));if(id===G.lead)x.append(el("u","👑"));if(G.ab&&G.w.includes(id))x.classList.add("hit");if(open&&G.got.includes(id))x.append(el("i","✓"));if(L){const bo=G.k==="bombe"&&G.ph===1,fr=G.ab;x.setAttribute("aria-label",n+", "+amt(s,G.u)+(bo?". Antippen gibt die Bombe hierher":fr?". Antippen gibt die Aufgabe hierher":". Antippen gibt 1 dazu"));x.onclick=()=>{if(bo)befehl("weg",{i:id,z:G.n});else if(fr)befehl("fr",{i:id});else befehl("hit",{i:id})}}if((G.k==="bombe"||G.k==="guss")&&G.ph===1&&G.cur===id)x.classList.add("hit");return x}))}
+  $("tip").textContent=L&&G.k==="bombe"&&G.ph===1?"Name antippen gibt die Bombe direkt an diese Person.":L&&G.ab?"Soll jemand anderes ran? Tipp den Namen an.":L?"Name antippen gibt "+amt(1,G.u)+" extra, zum Beispiel bei Regelbruch.":"";
   if(L){$("next").disabled=!!G.lauf;$("next").textContent=G.lauf?"Läuft …":G.ph===-1?"Zufall entscheiden lassen":open?(G.ph===0?"Fertige Karte nehmen":G.k==="bombe"?"Bombe jetzt zünden":G.got.length?"Auflösen":"Überspringen"):G.i+1<G.len?"Nächster Deckel":"Zur Abrechnung";$("next").classList.toggle("leise",G.ph<1);$("pause").textContent=G.pz?"Weiterspielen":"Pause"}
   $("rules").hidden=!G.rules.length;$("rl").replaceChildren(...G.rules.map(x=>el("li",x)))}
-function send(v){mine={r:G.g+":"+G.i+":"+G.ph,v};blip(440);if(S){vote(Me.id,mine.r,v);check();push()}else{tell();draw()}}
+function send(v){mine={r:G.g+":"+G.i+":"+G.ph,v};blip(440);if(S){vote(Me.id,mine.r,v);check();push()}else{tell();draw();const m=mine;for(const t of[500,1300,2300])setTimeout(()=>{if(m===mine&&G&&m.r===G.g+":"+G.i+":"+G.ph&&!G.got?.includes(Me.id))tell()},t)}}
 function input(pk){
-  $("card").classList.toggle("heiss",G.k==="bombe"&&G.ph===1&&G.cur===Me.id);
+  $("card").classList.toggle("heiss",(G.k==="bombe"||G.k==="guss")&&G.ph===1&&G.cur===Me.id||G.w.includes(Me.id)&&(G.ph===0||G.k==="luege"&&G.ph===1));
   if(showInput(pk)||miniInput(pk))return;
   const q=G.ask,act=q&&G.w.includes(Me.id),my=mine.r===pk,box=$("in"),k=act?pk+(my&&q.t!=="pick"?"!":""):"";
   if(q&&q.t==="pick"&&k&&k===inKey){[...box.querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",String(my&&mine.v===b.dataset.v)));return}
@@ -3296,7 +3359,7 @@ $("jf").onsubmit=e=>{e.preventDefault();if(enter())join($("code").value)};
 $("invb").onclick=()=>{if(enter())join($("invc").textContent)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(url());$("copy").textContent="Kopiert"}catch(e){$("copy").textContent=url()}setTimeout(()=>$("copy").textContent="Link kopieren",2500)};
 $("share").hidden=!navigator.share;$("share").onclick=()=>navigator.share({title:"PW Game",text:"Komm in meine Runde! Raumcode: "+code,url:url()}).catch(()=>{});
-for(const[g,f]of[["gl",v=>{S.gl=v;voice=v==="toni"}],["unit",v=>S.u=v],["len",v=>{S.len=+v;$("lenx").value=""}],["zeit",v=>S.zeit=v],["wahla",v=>S.wahl=v],["ki",v=>{S.ki=v==="true";if(S.ki)freeCards()}],["st",v=>S.st=+v],["call",v=>S.call=v==="true"]])$(g).onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v){f(v);push()}};
+for(const[g,f]of[["gl",v=>{S.gl=v;voice=v==="toni"}],["unit",v=>S.u=v],["len",v=>{S.len=+v;$("lenx").value=""}],["zeit",v=>S.zeit=v],["wahla",v=>S.wahl=v],["ki",v=>{S.ki=v==="true";if(S.ki)freeCards()}],["st",v=>S.st=+v],["frag",v=>S.frag=v],["call",v=>S.call=v==="true"]])$(g).onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(v){f(v);push()}};
 $("aif").onsubmit=async e=>{e.preventDefault();geminiKey=$("key").value.trim();model="";if(!geminiKey){$("ais").textContent="Die freie KI macht wieder Vorschläge.";push();return}
   $("ais").textContent="Wird geprüft …";try{await gem('Antworte als JSON {"satz":"Hallo"}',15000);$("ais").textContent="Klappt. Gemini macht jetzt Vorschläge ("+model+").";$("key").value=""}catch(x){geminiKey="";$("ais").textContent=(x.name==="AbortError"||x instanceof TypeError?"Google ist nicht erreichbar.":x.message)+" So lange hilft die freie KI."}if(S)push()};
 $("go").onclick=$("again").onclick=begin;
@@ -3306,16 +3369,16 @@ $("eik").append(...Object.keys(FRAGE).map(k=>new Option(K[k].t,k)));const eip=()
 $("eif").onsubmit=e=>{e.preventDefault();const k=$("eik").value,x=str($("eit").value,120);if(!x)return;const o=load("lr-eigen")||{};o[k]=[...(o[k]||[]),x].slice(-60);save("lr-eigen",o);$("eit").value="";$("eit").focus();draw()};$("take").onclick=takeOver;$("theme").onchange=()=>{theme=str($("theme").value,80)};
 $("back").onclick=()=>{if(!S.code){leave();return}S.v="lobby";push()};
 $("next").onclick=()=>befehl("next");$("pause").onclick=()=>befehl("pause");$("undo").onclick=()=>befehl("undo");
-$("nehm").onclick=()=>{leiterSetzen(Me.id);push()};
+$("nehm").onclick=()=>{leiterSetzen(Me.id);push()};$("mains").onchange=()=>{const i=$("mains").value;if(S&&P(i)){S.main=i;if(humans().includes(i))leiterSetzen(i);push()}};
 $("stop").onclick=()=>{stopTimers();hush();S.v="end";S.mod="";push()};
 document.querySelectorAll(".leave").forEach(b=>b.onclick=leave);
 $("speak").onclick=()=>{voice=!voice;if(!voice)hush();draw()};$("sound").onclick=()=>{snd=!snd;save("lr-snd",snd);blip(600);draw()};
 addEventListener("hashchange",()=>{const c=clean(location.hash.slice(1));if(S||c===code)return;if(wantIn&&c.length===6)location.reload();else if(!wantIn)draw()});
 addEventListener("online",()=>net&&net.kick());addEventListener("pageshow",e=>{if(e.persisted&&net)net.kick()});
-addEventListener("visibilitychange",()=>{if(!document.hidden){net&&net.kick();tell();lock()}});
+addEventListener("visibilitychange",()=>{if(!document.hidden){wach();net&&net.kick();if(S){lastJ="";push()}tell();lock()}});
 let wl;async function lock(){try{if(S||wantIn)wl=await navigator.wakeLock.request("screen")}catch(e){}}addEventListener("click",()=>{if(!wl||wl.released)lock()});
 function resume(k){const o=load("lr-host-"+k);if(!o||!o.S)return false;
-  Me=o.Me;S=o.S;S.e=S.e||o.at;if(S.ver!==VER){Object.assign(S,einst(S),{ver:VER,gl:"reihum",ack:{}});if(S.v==="play")S.v="lobby";if(!S.code){save("lr-host-solo",null);S=null;return false}}code=S.code;note("");S.p.forEach(p=>seenAt[p.id]=Date.now());voice=auto();claim();if(code){setUrl("#"+code);wire()}
+  Me=o.Me;S=o.S;S.e=S.e||o.at;if(S.ver!==VER){Object.assign(S,einst(S),{ver:VER,gl:"main",main:Me.id,ack:{}});if(S.v==="play")S.v="lobby";if(!S.code){save("lr-host-solo",null);S=null;return false}}code=S.code;note("");S.p.forEach(p=>seenAt[p.id]=Date.now());voice=auto();claim();if(code){setUrl("#"+code);wire()}
   if(S.v==="play"){if(auto())S.paused=true;else phase()}push();return true}
 { // Start, auch nach Neuladen
   $("me").value=load("lr-name")||"";const c=clean(location.hash.slice(1)),t=sess.get("lr-tab"),h=c.length===6&&load("lr-host-"+c);
