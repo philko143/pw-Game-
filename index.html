@@ -2603,7 +2603,7 @@ function miniDeal(c){ // Zusatzdaten für neue Karten
   if(c.k==="roul")c.x="Worauf setzt du?";
   if(c.k==="steuer")c.x="Wer hat zu wenig getrunken?";}
 function miniVote(id,v){ // nur Kritzelei: raten
-  const c=S.c;if(c.k==="guss"){if(id===c.cur&&v&&typeof v==="object"&&v.n===c.n)gussAdd(id,Math.max(3,Math.min(40,Math.round(+v.ms/75)||3)));return false}
+  const c=S.c;if(c.k==="guss"){if(id===c.cur&&v&&typeof v==="object"&&v.n===c.n)gussAdd(id,Math.max(3,Math.min(5000,Math.round(+v.ms/75)||3)));return false}
   if(c.k!=="malen"||!v||typeof v!=="object"||!(v.n>(c.gn[id]||0)))return false;const x=str(v.x,40);if(!x)return false;c.gn[id]=v.n;
   if(trifft(x,c.wo)){c.vt[id]=Object.keys(c.vt).length+1;return true}c.fa=[...c.fa,[id,x]].slice(-5);return true}
 function geben(i){ // Bombe weiterreichen, das macht nur der Spielleiter
@@ -2716,7 +2716,7 @@ function miniView(c){
   if(c.k==="malen")return{wo:c.wo,bu:c.wo.split("|")[0].length,dr:c.dr,fa:c.fa};
   if(c.k==="wahl")return{sp:erlaubt()};
   if(c.k==="steuer")return{pr:pruefling()};
-  if(c.k==="guss")return{cur:c.cur,n:c.n,fill:c.fill,lo:c.lo,voll:c.voll};
+  if(c.k==="guss")return{cur:c.cur,n:c.n,fill:c.fill,lo:c.lo,voll:c.voll,kc:c.cap^7919};
   if(WETTE.includes(c.k))return{pf:c.pf,seed:c.ph>1?c.seed:0,zahl:c.ph>1?c.zahl:0,bets:c.ph>1?c.bets:[],wi:c.wi||{}};
   return{}}
 function warte(open){ // Zeile über der Spielerliste
@@ -2956,9 +2956,10 @@ function leiterZeile(){const h=!!S,L=G.lead===Me.id,p=spieler(G.lead);$("leit").
 
 // ---------- Zuckerguss: reihum auf den Keks, wer ihn überlaufen lässt, trinkt und isst ihn ----------
 delete K.reflex;
-K.guss={t:"Zuckerguss",n:3,s:0,h:"Reihum kommt Zuckerguss auf den Keks. Halt gedrückt, so lange du dich traust. Wer ihn überlaufen lässt, trinkt {n} und isst den Keks."};
+K.guss={t:"GOON-Keks",n:3,s:0,h:"Reihum kommt GOON auf den Keks. Halt gedrückt, so lange du willst, es gibt kein Limit. Wer ihn überlaufen lässt, trinkt {n} und isst den Keks."};
 ICON.guss="🍪";MINI.push("guss");
-TONI.guss=["Ruhige Hand, bitte.","Wer zu gierig ist, isst den Keks.","Ein Keks, viele Hände, ein Verlierer."];
+TONI.guss=["Ruhige Hand, bitte.","Wer zu gierig ist, isst den Keks.","Frisches GOON ist da. Wer traut sich?"];
+const gcap=()=>(G.kc^7919)||9999;
 function gussStart(c){const v=here();c.kr=S.p.map(p=>p.id);c.cur=one(v);c.fill=0;c.cap=80+rnd(130);c.n=0;c.lo=[];c.voll="";c.x="Wie viel verträgt der Keks?"}
 function gussNaechster(){const c=S.c,h=here(),r=c.kr.filter(i=>P(i)),j=r.indexOf(c.cur);for(let k=1;k<=r.length;k++){const z=r[(j+k)%r.length];if(h.includes(z))return z}return c.cur}
 function gussAdd(id,m){const c=S.c;if(S.v!=="play"||c.k!=="guss"||c.ph!==1||id!==c.cur)return;clearTimeout(T.gz);
@@ -2970,11 +2971,11 @@ function gussZug(read=0){const c=S.c;if(c.k!=="guss"||c.ph!==1||S.paused)return;
   const q=P(c.cur);if(!q)return;
   if(q.b!=null)later("gz",()=>{if(S.c===c&&c.n===n)gussAdd(c.cur,c.fill>120?3+rnd(8):c.fill>60?4+rnd(14):6+rnd(20))},read*.5+1400+Math.random()*2600);
   else if(S.zeit!=="ohne")later("gz",()=>{if(S.c===c&&c.n===n&&c.ph===1)gussAdd(c.cur,3)},Math.round(25000*({kurz:.6,lang:1.8}[S.zeit]||1))+read)}
-function gussSolve(c){if(!c.voll)return{L:[],pre:"Der Keks hat gehalten. "};return{L:[c.voll],pre:"Übergelaufen! "+nm(c.voll)+" hat zu viel draufgemacht und isst den Keks. ",cost:wert("guss")}}
+function gussSolve(c){if(!c.voll)return{L:[],pre:"Der Keks hat gehalten. "};return{L:[c.voll],pre:"Übergelaufen! "+nm(c.voll)+" hat zu viel GOON draufgemacht und isst den Keks. ",cost:wert("guss")}}
 const KEKS=r=>{let d="";for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,q=r*(1+.06*Math.sin(a*5+1)+.04*Math.sin(a*9));d+=(i?"L":"M")+(150+q*Math.cos(a)).toFixed(1)+" "+(112+q*Math.sin(a)*.62).toFixed(1)}return d+"Z"};
 function gussMal(f,voll){const g=bild.gu;if(!g)return;const r=voll?118:18+Math.min(1,f/210)*86;g.setAttribute("d",KEKS(r));bild.tr.style.display=voll?"":"none";bild.ri.style.display=voll?"":"none"}
 function gussBuehne(box){const d=el("div",null,"keks");
-  d.innerHTML='<svg viewBox="0 0 300 230" role="img" aria-label="Keks mit Zuckerguss"><ellipse cx="150" cy="128" rx="128" ry="80" fill="#00000030"/><ellipse cx="150" cy="118" rx="122" ry="78" fill="#a8652a"/><ellipse cx="150" cy="112" rx="118" ry="74" fill="#d99a52"/><g fill="#5a3413"><circle cx="90" cy="90" r="7"/><circle cx="200" cy="80" r="6"/><circle cx="215" cy="140" r="7"/><circle cx="110" cy="150" r="6"/><circle cx="160" cy="60" r="5"/><circle cx="70" cy="125" r="5"/></g><path id="riss" d="M150 40L140 80L160 105L138 140L152 186" fill="none" stroke="#5a3413" stroke-width="4" style="display:none"/><path id="guss" fill="#fff6fb" stroke="#f3b6d3" stroke-width="3"/><g id="tropf" fill="#fff6fb" stroke="#f3b6d3" stroke-width="3" style="display:none"><path d="M40 120q-4 40 6 52q10-12 4-52z"/><path d="M110 180q-2 30 7 38q9-8 5-38z"/><path d="M200 178q-3 34 7 44q10-10 5-44z"/><path d="M262 118q-3 36 6 46q9-10 4-46z"/></g><g fill="#ff7eb6"><circle cx="138" cy="104" r="3"/><circle cx="162" cy="116" r="3"/><circle cx="150" cy="96" r="2.5"/></g></svg>';
+  d.innerHTML='<svg viewBox="0 0 300 230" role="img" aria-label="Keks mit GOON"><ellipse cx="150" cy="128" rx="128" ry="80" fill="#00000030"/><ellipse cx="150" cy="118" rx="122" ry="78" fill="#a8652a"/><ellipse cx="150" cy="112" rx="118" ry="74" fill="#d99a52"/><g fill="#5a3413"><circle cx="90" cy="90" r="7"/><circle cx="200" cy="80" r="6"/><circle cx="215" cy="140" r="7"/><circle cx="110" cy="150" r="6"/><circle cx="160" cy="60" r="5"/><circle cx="70" cy="125" r="5"/></g><path id="riss" d="M150 40L140 80L160 105L138 140L152 186" fill="none" stroke="#5a3413" stroke-width="4" style="display:none"/><path id="guss" fill="#fff6fb" stroke="#f3b6d3" stroke-width="3"/><g id="tropf" fill="#fff6fb" stroke="#f3b6d3" stroke-width="3" style="display:none"><path d="M40 120q-4 40 6 52q10-12 4-52z"/><path d="M110 180q-2 30 7 38q9-8 5-38z"/><path d="M200 178q-3 34 7 44q10-10 5-44z"/><path d="M262 118q-3 36 6 46q9-10 4-46z"/></g><g fill="#ff7eb6"><circle cx="138" cy="104" r="3"/><circle cx="162" cy="116" r="3"/><circle cx="150" cy="96" r="2.5"/></g></svg>';
   const h=el("p");h.id="halter";const l=el("div");l.id="feed";box.append(d,h,l);bild.gu=$("guss");bild.tr=$("tropf");bild.ri=$("riss");gussMal(G.fill,!!G.voll);
   if(G.ph===3&&G.voll){if(!document.hidden)bumm();try{navigator.vibrate&&navigator.vibrate(G.voll===Me.id?500:80)}catch(e){}}}
 function gussZeig(){if(!bild.gu)return;const p=spieler(G.cur),ich=G.cur===Me.id;gussMal(G.fill+(bild.vor||0),!!G.voll);
@@ -2982,10 +2983,10 @@ function gussZeig(){if(!bild.gu)return;const p=spieler(G.cur),ich=G.cur===Me.id;
   if(G.ph<3&&ich&&bild.n!==G.n){try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}blip(880,.12)}bild.n=G.n;
   $("feed").replaceChildren(...(G.lo||[]).map(([i,x])=>{const q=spieler(i),d=el("span");d.append(face(q[4],q[1]),"+"+x);return d}))}
 function gussInput(pk,box,neu){const ich=G.cur===Me.id;if(!neu(pk+"g"+G.n+(ich?"i":""),"gussin")||!ich)return;
-  const b=el("button","Gedrückt halten","pad guss"),h=el("p","Loslassen, bevor er überläuft. Jeder muss etwas draufmachen.","klein");b.id="spritz";box.append(b,h);let t0=0,iv=0,fertig=false;
-  const los=()=>{if(!t0||fertig)return;fertig=true;clearInterval(iv);const ms=performance.now()-t0;b.disabled=true;b.textContent="Abgeschickt";send({n:G.n,ms:Math.round(ms)})};
+  const b=el("button","GOON drauf: gedrückt halten","pad guss"),h=el("p","Kein Limit. Loslassen, bevor der Keks überläuft.","klein");b.id="spritz";box.append(b,h);let t0=0,iv=0,fertig=false;
+  const los=()=>{if(!t0||fertig)return;fertig=true;clearInterval(iv);const ms=performance.now()-t0;b.disabled=true;b.textContent=G.fill+(bild.vor||0)>=gcap()?"Übergelaufen!":"Abgeschickt";send({n:G.n,ms:Math.round(ms)})};
   b.onpointerdown=e=>{e.preventDefault();if(t0||fertig)return;try{b.setPointerCapture(e.pointerId)}catch(x){}t0=performance.now();b.classList.add("w");b.textContent="Spritzt …";
-    iv=setInterval(()=>{const ms=performance.now()-t0;bild.vor=Math.max(3,Math.min(40,Math.round(ms/75)));gussMal(G.fill+bild.vor,false);if(bild.vor%3===0)blip(300+bild.vor*12,.02);if(ms>=3000)los()},50)};
+    iv=setInterval(()=>{const ms=performance.now()-t0;bild.vor=Math.max(3,Math.round(ms/75));gussMal(G.fill+bild.vor,G.fill+bild.vor>=gcap());if(bild.vor%3===0)blip(Math.min(1400,300+bild.vor*8),.02);if(G.fill+bild.vor>=gcap())los()},50)};
   b.onpointerup=b.onpointercancel=los;b.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();b.onpointerdown(e)}};b.onkeyup=e=>{if(e.key===" "||e.key==="Enter")los()}}
 
 // ===== Netz: kleiner MQTT-Client über WebSocket, vier Vermittler gleichzeitig, einer reicht, Inhalte verschlüsselt =====
