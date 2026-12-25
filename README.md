@@ -7,7 +7,8 @@ Trinkspiel für mehrere Handys. Link öffnen, Namen eintragen, mitspielen. Kein 
 - Bis zu 12 Leute, jeder am eigenen Handy, dazu Bots
 - Ein Main-Spielleiter führt durchs Spiel, Fragen, Malen und Behauptungen gehen reihum
 - Die KI macht auf Wunsch Vorschläge, sie stellt keine Fragen
-- 17 Spiele, darunter GOON-Keks, Roulette, Pferderennen, Bombe, Kritzelei und die Steuerprüfung, auch mit Punkten statt Alkohol
+- Vor jeder Runde stimmen alle ab, was als Nächstes kommt
+- 23 Spiele, darunter Stille Post, Tauziehen, Der Boden ist Lava, GOON-Keks, Roulette, Pferderennen, Bombe, Kritzelei und die Steuerprüfung, auch mit Punkten statt Alkohol
 
 Alles steckt in `index.html`. Eigene Karten lassen sich dort im Abschnitt „Inhalte“ ergänzen.
 
