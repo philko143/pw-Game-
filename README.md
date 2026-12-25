@@ -2,7 +2,7 @@
 
 Trinkspiel für mehrere Handys. Link öffnen, Namen eintragen, mitspielen. Kein Konto, keine App.
 
-**Spielen:** https://philko143.github.io/letzte-runde/
+**Spielen:** https://philko143.github.io/pw-Game-/
 
 - Bis zu 12 Leute, jeder am eigenen Handy, dazu Bots
 - Der Spielleiter wechselt reihum, stellt die Fragen und sucht das nächste Spiel aus
