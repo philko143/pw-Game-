@@ -3626,7 +3626,8 @@ function view(){
   if(S.v==="play"){const c=S.c,w=need();Object.assign(g,{i:S.i,k:c.k,ph:c.ph,x:c.x,how:c.h,q:c.q,a:c.a,ask:ask(),w,got:w.filter(i=>c.vt[i]!==undefined),res:c.res,rev:c.rev,hit:c.hit,plus:c.plus,vn:c.vn||"",lauf:laeuft(c),ab:abgebbar(c),mod:c.mod,say:c.say,pz:S.paused,s:c.ph<3&&NEU[c.k]?NEU[c.k].fix?NEU[c.k].fix(c):limit():c.vo&&humans().length>1?limit():(auto()||c.k==="malen")&&c.ph<3?limit():0,...miniView(c),rules:S.rules.filter(r=>r.from<S.i).map(r=>r.x+(r.to>S.i?" (noch "+(r.to-S.i+1)+" Runden)":" (letzte Runde)"))})}
   if(S.v==="end")g.ti=zeugnis();
   return g}
-function push(){if(!S)return;G=view();const j=JSON.stringify(G);if(j!==lastJ){lastJ=j;save(hostKey(),{at:Date.now(),Me,S});save("lr-last",{at:Date.now(),k:S.code||"solo"});net&&net.send({G})}draw()}
+function push(){if(!S)return;for(const p of S.p)if(p.b==null&&istMax(p.n)){const n=p.n;p.n="";p.n=uniq(n)} // auch wer schon im Raum war, wird Butterfinger
+  G=view();const j=JSON.stringify(G);if(j!==lastJ){lastJ=j;save(hostKey(),{at:Date.now(),Me,S});save("lr-last",{at:Date.now(),k:S.code||"solo"});net&&net.send({G})}draw()}
 const tell=()=>{if(net&&!S&&wantIn)net.send({id:Me.id,nm:Me.nm,av:Me.av,r:mine.r,v:mine.v,hi:G?0:1,...(cmd?{c:cmd}:{})})};
 function onMsg(m){
   wach();
