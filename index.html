@@ -3458,7 +3458,10 @@ let voice=false,snd=load("lr-snd")!==false,geminiKey="",model="";
 // ---------- Spielleiter-Gerät ----------
 const P=i=>S.p.find(p=>p.id===i),nm=i=>P(i)?P(i).n:"?",on=p=>p.b!=null||p.id===Me.id||Date.now()-(seenAt[p.id]||0)<14000;
 const here=()=>S.p.filter(on).map(p=>p.id),humans=()=>S.p.filter(p=>p.b==null&&on(p)).map(p=>p.id);
-function uniq(n){n=str(n,14)||"Gast";let x=n,i=2;while(S.p.some(p=>p.n.toLowerCase()===x.toLowerCase()))x=n.slice(0,12)+" "+i++;return x}
+// Jede Art von Max heißt hier Butterfinger: Max, Maxi, Maximilian, Mäx, M4x, Maks, Macks, MAAAX, Макс …
+function istMax(n){const t=String(n||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(/ма[кk]с|μαξ|max/i.test(t.replace(/[^a-zа-яα-ω]/g,"")))return true;
+  const w=t.replace(/[4@]/g,"a").replace(/[1!|]/g,"i").replace(/3/g,"e").replace(/0/g,"o").replace(/5/g,"s").replace(/[^a-z]/g,"").replace(/(.)\1+/g,"$1").replace(/(cks|chs|ks|kz|cz|gs)/g,"x");return /max/.test(w)}
+function uniq(n){n=str(n,14)||"Gast";if(istMax(n))n="Butterfinger";let x=n,i=2;while(S.p.some(p=>p.n.toLowerCase()===x.toLowerCase()))x=n.slice(0,12)+" "+i++;return x}
 const auto=()=>S.gl==="toni",hostKey=()=>"lr-host-"+(S.code||"solo");
 function openRoom(solo){
   const o=load("lr-set")||{};if(!(o.ver>5))delete o.wahl; // neu: erst mal stimmen alle ab
@@ -3699,7 +3702,8 @@ function netNote(){const u=net&&net.up();$("dot").className=u?"ok":"";$("dot").h
 const local=!/^https?:$/.test(location.protocol)||location.protocol==="blob:"||location.origin==="null";
 const url=()=>location.href.split("#")[0]+"#"+code;
 let altPk="",hilfe="",dranKey="",whoJ="",shown="",inKey="",tick=0,rfx=0,qrFor="",dealt="";
-function draw(){
+function draw(){if(G&&!draw.bf&&istMax(Me.nm)&&(G.p||[]).some(p=>p[0]===Me.id)){draw.bf=1;setTimeout(()=>toast("Max gibt es hier nicht. Du heißt jetzt Butterfinger 🧈"),400)}
+
   const v=S||(wantIn&&G)?G.v:wantIn?"join":"home";
   if(document.body.dataset.v!==v){document.body.dataset.v=v;$("toast").hidden=true;scrollTo(0,0)}if(v!=="play"){document.body.classList.remove("fertig","fokus");$("cd").hidden=true}$("dot").hidden=!code;for(const s of["home","join","lobby","play","end"])$(s).hidden=s!==v;$("top").hidden=v==="home";
   $("rc").textContent=code?"Raum "+code:"Allein mit Bots";$("speak").hidden=!S;$("rx").children.length||$("rx").append(...RX.map(e=>{const b=knopf(e,null,()=>rxTipp(e));b.setAttribute("aria-label","Reaktion "+e);return b}));farbeAn(G&&G.farbe||(load("lr-set")||{}).farbe);$("speak").setAttribute("aria-pressed",String(voice));$("sound").setAttribute("aria-pressed",String(snd));
